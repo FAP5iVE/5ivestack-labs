@@ -46,8 +46,8 @@ const STEP_FIELDS: Record<1 | 2 | 3, ConsultField[]> = {
 };
 const STEP_TITLES: Record<1 | 2 | 3, string> = {
   1: "What do you need?",
-  2: "About you",
-  3: "Your message",
+  2: "Who are we speaking to?",
+  3: "Tell us about it",
 };
 
 const inputClass =
@@ -244,7 +244,7 @@ export function ConsultForm() {
       {step === 1 ? (
         <fieldset className="mt-6" aria-describedby={errors.services ? "err-services" : undefined}>
           <legend className="max-w-[var(--measure)] text-body text-ink-muted">
-            Choose everything that applies.
+            Tick everything you need. Not sure? Tick advice, and we will help you decide.
           </legend>
           <div className="mt-4 border-b border-rule">
             {SERVICE_OPTIONS.map((option) => (
@@ -266,7 +266,7 @@ export function ConsultForm() {
       {step === 2 ? (
         <div className="mt-6">
           <fieldset aria-describedby={errors.org ? "err-org" : undefined}>
-            <legend className="text-body font-medium">Who are you?</legend>
+            <legend className="text-body font-medium">What kind of organisation are you?</legend>
             <div className="mt-2 border-b border-rule">
               {ORG_OPTIONS.map((option) => (
                 <label key={option.id} className={optionClass}>
@@ -347,7 +347,7 @@ export function ConsultForm() {
       {step === 3 ? (
         <div className="mt-6">
           <label htmlFor="consult-message" className="text-body font-medium">
-            Tell us about your project or problem{" "}
+            What would you like us to build, fix or set up? A few sentences is enough.{" "}
             <span className="font-normal text-ink-muted">(required)</span>
           </label>
           <textarea

@@ -118,7 +118,7 @@ export function LaptopHero() {
             </div>
           </div>
           <a
-            href="#systems"
+            href="#services"
             className="hero-skip sr-only focus:not-sr-only focus:absolute focus:bottom-4 focus:right-4 focus:z-20 focus:bg-paper focus:px-4 focus:py-3 focus:text-ink"
           >
             Skip the intro

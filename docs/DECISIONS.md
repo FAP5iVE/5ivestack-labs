@@ -13,7 +13,7 @@ Source of the original plan: https://claude.ai/artifact/NDUbsn3XwpXhLgS4CvWpre (
 **Status:** Decided. Unverified by a real build (HANDOFF A-02).
 
 ## D-02 Dependencies are added per milestone, not up front (15 Nov)
-**Decision:** M0 installs only what M0 uses. `gsap`, `lenis`, `cmdk` arrive in M1 (`@gsap/react` is deferred until a component needs `useGSAP`; neither M1 nor M2 does, see D-29); `three` and `@react-three/fiber` in M2 (`@react-three/drei` only if M3 needs it, D-29); `zod` plus the email provider SDK in M4; `@react-three/rapier` in M3 (Lab); `r3f-perf` in M5 dev-only.
+**Decision:** M0 installs only what M0 uses. `gsap`, `lenis`, `cmdk` arrive in M1 (`@gsap/react` is deferred until a component needs `useGSAP`; neither M1 nor M2 does, see D-29); `three` and `@react-three/fiber` in M2 (`@react-three/drei` only if M3 needs it, D-29); `zod` plus the email provider SDK in M4; `r3f-perf` in M5 dev-only.
 **Rejected:** The plan's section 15 command that installs everything in M0.
 **Reason:** Unused dependencies cost install time, audit noise and bundle risk, and every dependency must be justified by the feature that needs it.
 **Status:** Decided. Supersedes plan section 15 install line.
@@ -127,7 +127,7 @@ Source of the original plan: https://claude.ai/artifact/NDUbsn3XwpXhLgS4CvWpre (
 **Status:** Decided.
 
 ## D-21 Navigation items are temporary (15 Nov, M1)
-**Decision:** `src/content/nav.ts` points at the M0 proof-sheet sections so anchors can be tested now. The final information architecture is Systems `#systems`, Work `#work`, Lab `#lab`, Consult `#consult`. Replace in M2 and M3.
+**Decision:** `src/content/nav.ts` points at the M0 proof-sheet sections so anchors can be tested now. The final information architecture is Systems `#systems`, Work `#work`, Consult `#consult`. Replace in M2 and M3.
 **Status:** Temporary.
 
 ## D-22 GSAP licence resolved (15 Nov, M1)
@@ -142,7 +142,7 @@ Source of the original plan: https://claude.ai/artifact/NDUbsn3XwpXhLgS4CvWpre (
 **Decision:** A skip link is the first focusable element and moves focus to `<main id="main" tabIndex={-1}>`. `main` suppresses its focus outline because it is a container, not a control. Every page must keep one `main` with that id.
 **Status:** Decided.
 
-## D-25 Layer value labels: L4 Scalability, L5 Usability (15 Nov, M2)
+## D-25 Layer value labels: L4 Scalability, L5 Usability (15 Nov, M2) [SUPERSEDED by D-62: the layers and value labels no longer appear on the site]
 **Decision:** The owner confirmed the value-to-layer mapping and asked for the buzzwords "Innovation" and "Creativity" to be swapped for something concrete. L4 (custom software and backend) is labelled **Scalability** and L5 (Android and interfaces) **Usability**. L1 Precision, L2 Reliability and L3 Security are unchanged.
 **Reason:** Both new words are testable engineering qualities rather than self-praise, and each can be backed by a proof line from real work. They live only in `src/content/layers.ts`, so changing them is a one-line edit.
 **Status:** My pick, awaiting the owner's confirmation of the exact words (HANDOFF Q-11). Proceed with these meanwhile.
@@ -208,7 +208,7 @@ Source of the original plan: https://claude.ai/artifact/NDUbsn3XwpXhLgS4CvWpre (
 **Phone addendum (S20 Ultra, Chrome, live site, 15 Nov 2026):** five phone screenshots show the home page, the WebGL stack on Tier 1, the progress bar, the full-screen Menu sheet and the Systems walk (sticky viewport, lifted active layer, orange step marker) all working. See HANDOFF section 2 for the list and what is still untested.
 **Status:** Partial verification. Other phone widths and an iPhone remain.
 
-## D-36 Systems walk (15 Nov 2026, M3a)
+## D-36 Systems walk (15 Nov 2026, M3a) [SUPERSEDED by D-62, 12 Dec 2026]
 **Decision:** The "Five layers, one team" list became the Systems walk (`SystemsWalk.tsx`), anchored at `#systems` (header and palette link updated).
 - A dark viewport stays visible with CSS `position: sticky`, not ScrollTrigger pinning, so phones keep native scrolling and avoid address-bar resize problems (plan section 5). On phones it sits under the header at 38% of the screen height; on desktop it sits beside the text.
 - An `IntersectionObserver` with a 1%-tall band 60% of the way down the screen decides the active step; React state changes only when the active step changes. The viewport receives `focus` (layer level 1 to 5, or 0 for none). In WebGL the focused layer lifts by 0.28 units while others dim (shader alpha down to 30%, edges down to 25%); in the SVG fallback the focused layer lifts 14 units and the others fade to 30%. The orange marker beside the active step is the "active indicator" use of orange.
@@ -275,27 +275,10 @@ Source of the original plan: https://claude.ai/artifact/NDUbsn3XwpXhLgS4CvWpre (
 **Decision:** The owner said not to apply the pause-animation button recommended in the accessibility review. It had been built (a global paused flag in the tier store and a toggle under the hero) and was removed completely; nothing of it was delivered. The ways to stop the animation remain Simple mode (footer and Menu) and the visitor's reduced-motion setting, which the site respects. WCAG 2.2.2 (Pause, Stop, Hide) is a Level A criterion, so this is a known, owner-accepted gap; revisit if the site is ever assessed against WCAG.
 **Status:** Decided by the owner.
 
-## D-48 Lab: CCTV coverage planner (16 Nov 2026, M3c)
-**Decision:** The Lab section (`#lab`) opens with a real, working tool: a CCTV coverage planner. A 12 by 8 metre room has outer walls and a partition with a 2 metre doorway. Up to four cameras, each with direction (0 to 359 degrees), field of view (40 to 120) and range (3 to 20 metres). The room is sampled on a 0.25 m grid; a camera sees a point if it is in range, inside the field of view, and no wall blocks the straight line. The plan shows covered cells (brighter where cameras overlap) and the coverage percentage in a live status line.
-- **Honest framing:** the page says it is a simplified 2D estimate that ignores lens quality, lighting, mounting height, furniture and people, so it is a way to think about placement, not a design or a quote. It runs only in the browser; nothing is sent or stored (so it adds nothing to the privacy notice).
-- **Phones:** the canvas draws; camera markers are real buttons laid over it (44px targets, `touch-action: none` on the markers only), so dragging a marker moves it but touching anywhere else still scrolls the page. Arrow keys move a focused marker (Shift for bigger steps); sliders and buttons provide a non-drag route.
-- **On demand:** the planner downloads and runs only after "Open the planner" is pressed (dynamic import).
-- **Colours:** read from the CSS tokens at draw time; the plan sits in a dark viewport (a live sandbox, so a container is allowed).
-- **Still to come:** the owner's own experiments (Q-05). The second demo, the sensor sampling explorer, was built in D-50.
-**Status:** Decided. Unverified on devices.
-
 ## D-49 Email route diagnostics (16 Nov 2026)
 **Decision:** After the owner reported the form failing, `/api/consult` now logs the email provider's error name and message (first 300 characters; no request body, no visitor details), catches network errors when calling the provider, and trims spaces and wrapping quotes from `RESEND_API_KEY`, `CONSULT_TO`, `CONSULT_FROM` and `CONSULT_ENABLED`. Visitors still see only the generic message. The likely cause is Resend's test-sender rule (the test sender delivers only to the Resend account's own email), see HANDOFF section 5a troubleshooting.
 **First result (16 Nov 2026):** the owner's log showed `status 401`. Per Resend's error documentation that is `missing_api_key`: Resend does not recognise the key it received. The 403 test-sender cause suspected earlier was therefore not (yet) the failure; it can still appear once the key is valid.
 **Status:** Decided. Fix is a correctly entered key (HANDOFF 5a item 4).
-
-## D-50 Lab: sensor sampling explorer (16 Nov 2026, M3d)
-**Decision:** The second Lab demo from the plan, for the embedded and IoT side. It shows what an analog-to-digital converter does to a sensor signal: a smooth wave (blue), measured at regular moments (orange dots) and rounded to one of 2^bits steps (white stepped line). Controls: signal frequency (50 to 5,000 Hz), sample rate (500 to 20,000 Hz), resolution (2 to 12 bits) and noise (0 to 10% of the 3.3 V range). Readouts: whether the signal is below the Nyquist limit (half the sample rate) or aliased, and if aliased the false frequency it appears as, the number of levels, millivolts per step, the worst-case rounding error (half a step), and the data rate (sample rate times bits).
-- **Honest framing:** the page calls it a simplified, ideal model that ignores real converter errors, sample-and-hold effects and anti-alias filters, so it explains the idea rather than predicting a real device. It runs in the browser only; nothing is sent or stored.
-- **Maths** (checked in Node): aliased frequency is |f minus fs times round(f divided by fs)|; step is 3.3 V divided by (2^bits minus 1); noise is a repeatable pseudo-random value per sample, so the chart does not flicker.
-- **Phones:** sliders only, no drag handling, so the page always scrolls normally. The chart window shows at least 4 signal periods or 16 samples, whichever is longer.
-- **Launcher:** both tools now share `ToolLauncher.tsx` (each tool is its own lazy chunk, loaded only when its button is pressed). `PlannerLauncher.tsx` is deleted.
-**Status:** Decided. Unverified on devices.
 
 ## D-51 Placeholder copy approved and polished (18 Nov 2026)
 **Decision:** The owner approved the placeholder hero description and layer summaries ("YES, but polish for professional alignment"). Rewritten in `src/content/site.ts` and `src/content/layers.ts`: the description now opens with "We are a registered Malawian technology company" (the owner's own statement that the company is registered with the Malawi government) and lists the services in the owner's scope; each layer summary says what is built and for whom, with no outcomes or numbers. The consultation summary changed from "Independent advice" to "Practical advice" because independence was never stated by the owner.
@@ -303,7 +286,7 @@ Source of the original plan: https://claude.ai/artifact/NDUbsn3XwpXhLgS4CvWpre (
 **Supersedes:** the PLACEHOLDER marking in D-31 for the description and layer summaries.
 **Status:** Decided.
 
-## D-52 Footer redesigned (18 Nov 2026)
+## D-52 Footer redesigned (18 Nov 2026) [SUPERSEDED by D-63, 12 Dec 2026]
 **Decision:** The flat footer became a dark ink surface (like the viewports) in three bands (originally four, see D-59): a call to action (large headline, orange "Email us", link to the consultation), (the five-values strip that was here was removed, D-59) link columns (logo, Explore, Contact, Display and legal with the Simple mode toggle), and a legal line with "Back to top". Section links use `/#id` so they work from `/privacy`. `data-viewport` on the footer flips the focus ring to paper. Colours follow D-05: paper text, sky for secondary text, orange only for the action and hover. `SimpleModeToggle` gained an `onDark` prop. The reverse logo's own background equals ink, so it sits flush. The footer says "Registered in Malawi", from the owner's statement.
 **Rejected:** a giant wordmark (cannot be checked for overflow at every width without a browser), gradients and glows (banned), cards.
 **Status:** Decided. Unverified on a real site build and on phones.
@@ -312,16 +295,6 @@ Source of the original plan: https://claude.ai/artifact/NDUbsn3XwpXhLgS4CvWpre (
 **Decision:** The owner chose the "3D perspective coverflow stack": a convex ribbon whose centre card faces the viewer while neighbours curve away along an outward arc and tuck behind it. Built with CSS 3D transforms and z-index only (`src/components/work/CoverFlow.tsx`, `.flow-*` rules in `globals.css`); no new packages. Swipe or drag sideways, arrow keys, Home and End, press a side card, or Previous and Next buttons. `touch-action: pan-y` keeps vertical swipes scrolling the page; pointer capture starts only after an 8 px drag so plain presses still reach the buttons. Tier 0 (Simple mode, reduced motion, Save-Data) and no-JavaScript visitors keep the plain swipeable strip from D-37, because Simple mode promises no 3D. No pinning on vertical scroll (carried-forward rule for phones).
 **Not built:** the mute and unmute video pill from the owner's notes. There are no videos yet. When screen recordings exist, the image list can take a video entry and the pill can be added to the centre card only.
 **Verification:** bundled and run in headless Chromium with the real component and CSS: arc and depth look right at 390 and 1000 px, no horizontal overflow, touch swipe, mouse drag, keyboard and side-card press all change the screenshot, and a vertical touch swipe scrolls the page without changing it. Not yet seen on the live site or a real phone.
-**Status:** Decided.
-
-## D-54 Lab expanded to one tool per layer plus a code lab (18 Nov 2026)
-**Decision:** The owner has no experiments of their own and asked for labs matching the five layers, including a coding lab. The Lab now has six tools in layer order: L1 sensor sampling explorer (D-50), L2 device link reliability, L3 CCTV coverage planner (D-48), L4 server capacity planner, L5 readability and touch-target check, and a code lab. `LabSection.tsx` is data-driven. Each tool is its own lazy chunk behind `ToolLauncher`. Shared slider row and helpers are in `LabControls.tsx`; the slider rows of the two older tools were made phone-safe at 320 px.
-- **L2 link reliability:** one report a minute; each attempt lost independently with the chosen chance; retries; offline alert after N missed reports. Maths: lost report = p^(retries+1); average attempts = (1 - p^n) / (1 - p); false alerts per day = 1440 x (1 - q) x q^N where q is the lost-report chance. Honest framing: real losses come in bursts.
-- **L4 capacity planner:** each server is an M/M/1 queue, response time = 1 / (capacity per server - arrivals per server). Honest framing: no caching, databases or bursts.
-- **L5 readability check:** WCAG relative luminance and contrast ratio; large text from 24 px (18.66 px bold); target size 24 px (WCAG 2.2, 2.5.8, AA) and 44 px (2.5.5, AAA). Colours start as the site's ink and paper. Checks two rules only, and says so.
-- **Code lab:** JavaScript runs in a Web Worker (`public/lab/code-worker.js`, see D-57 for how it is protected). It is stopped after 2 seconds, output is capped at 200 lines, and the code cannot reach the page (no `document`). Three examples: moving average, CRC-8, binary search. The first version used a Blob worker; D-57 replaced it with a file so the site-wide Content-Security-Policy does not need `unsafe-eval` or `blob:` workers.
-- **Privacy:** every tool runs in the browser only; nothing is collected, so the privacy notice needs no change.
-**Verification:** all maths checked in Node (formula against a 20,000-report simulation; contrast against WCAG reference values; CRC-8 gives the standard check value 0xF4 for "123456789"). All four new tools rendered in headless Chromium at 320 to 1000 px with no console errors and no sideways scroll; an infinite loop is stopped after about 2.4 s, a syntax error and a DOM access attempt are reported, and 500 output lines are cut to 200. Not yet seen in the built site or on a phone.
 **Status:** Decided.
 
 ## D-55 Principles section needs content from the owner (18 Nov 2026)
@@ -336,12 +309,11 @@ Source of the original plan: https://claude.ai/artifact/NDUbsn3XwpXhLgS4CvWpre (
 **Status:** Decided. The owner can change the wording in `src/app/page.tsx` only.
 
 ## D-57 Content-Security-Policy (18 Nov 2026)
-**Decision:** The owner asked for the CSP now. It is set in `next.config.ts` as an enforced `Content-Security-Policy` header on every route: `default-src 'self'`; scripts and styles `'self' 'unsafe-inline'`; images `'self' data: blob:`; fonts `'self' data:`; `connect-src 'self'`; `worker-src 'self'`; `object-src 'none'`; `base-uri 'self'`; `form-action 'self'`; `frame-ancestors 'none'`. Development adds `'unsafe-eval'` and WebSockets for hot reload only. The site loads nothing from other websites, so no third-party hosts are listed.
+**Decision:** The owner asked for the CSP now. It is set in `next.config.ts` as an enforced `Content-Security-Policy` header on every route: `default-src 'self'`; scripts and styles `'self' 'unsafe-inline'`; images `'self' data: blob:`; fonts `'self' data:`; `connect-src 'self'`; `object-src 'none'`; `base-uri 'self'`; `form-action 'self'`; `frame-ancestors 'none'`. Development adds `'unsafe-eval'` and WebSockets for hot reload only. The site loads nothing from other websites, so no third-party hosts are listed.
 - **Why `'unsafe-inline'` for scripts:** the pages are built statically and Next.js writes small inline bootstrap scripts into them. Removing it needs a per-request nonce, which forces every page to render on demand (slower, and it changes how the environment variables are read). Left for later as a separate decision. The policy still blocks other sites' scripts, plugins, framing, form posts elsewhere and `<base>` tricks.
-- **Code lab:** running the visitor's own JavaScript needs `eval`. Instead of putting `'unsafe-eval'` on the whole site, the worker is a file (`public/lab/code-worker.js`) with its own header (`default-src 'none'; script-src 'self' 'unsafe-eval'; connect-src 'none'`). A worker takes its policy from its own response, so only that worker may evaluate code, and `connect-src 'none'` makes the browser itself refuse every network request from it. The rule comes last in `headers()` so it replaces the site-wide header for that path (Next.js documents that later matching rules override the same key).
 - **Safety switch:** set `CSP_REPORT_ONLY=true` in Vercel and redeploy to turn the policy into report-only (browsers log problems, nothing is blocked). Leave unset normally.
 - **Left out on purpose:** `upgrade-insecure-requests` (breaks a local `next start` over http), a nonce policy, report endpoints.
-**Verification:** the exact header strings were read from `next.config.ts` and served by a test server to headless Chromium. Under the real policy the code lab runs its example, `fetch`, XHR and WebSocket are undefined in the worker, and a blob worker (the first design) was proven blocked, so the design change was needed. The other three new Lab tools show no violations. **Not verified:** the real Next.js build and Vercel (a rule-order assumption: the worker file's header replaces the site-wide one), and every page and the hero's WebGL scene under the policy. The owner's first check after deploy: open the live site with the browser console open and look for "Refused to ..." messages (section M3e in the handoff). If the code lab shows "EvalError", the override did not apply; if anything else breaks, use `CSP_REPORT_ONLY=true` and send the console message.
+**Verification:** the exact header strings were read from `next.config.ts` and served by a test server to headless Chromium. **Not verified:** the real Next.js build and Vercel, and every page and the hero's WebGL scene under the policy. The owner's first check after deploy: open the live site with the browser console open and look for "Refused to ..." messages (section M3e in the handoff). If anything breaks, use `CSP_REPORT_ONLY=true` and send the console message.
 **Status:** Decided. Unverified on the live site.
 
 ## D-58 Privacy facts filled (18 Nov 2026)
@@ -378,5 +350,20 @@ Source of the original plan: https://claude.ai/artifact/NDUbsn3XwpXhLgS4CvWpre (
 - No ScrollTrigger pinning on phones; CSS sticky plus ScrollTrigger progress.
 - No database; consultation requests go out as email from a route handler (built, D-40 and D-41).
 - No telemetry in v1 unless a real feed exists.
-- Five layers L1 to L5 from hardware to software, labelled with the five values; the mapping was confirmed by the owner on 15 Nov 2026 (labels for L4 and L5 changed, D-25).
+- Superseded by D-62: the site explains five parts (devices, setup, network, software, app) in plain language. The L1 to L5 codes and value labels are gone from the page.
 - English only; Vercel; npm and pnpm available to the owner locally.
+
+## D-62 Services section replaces the 3D stack walk (12 Dec 2026)
+**Decision:** The pinned 3D "five layers" walk (D-36) and its WebGL stack scene were deleted. A Services section (`src/components/services/`, anchor `#services`) replaces them. The nav item is now "Services".
+**Why:** The owner found the walk generic and too complicated for a simple visitor, and wants a business site that is as seamless as possible but still tells a story. Nielsen Norman Group ("Scrolljacking 101") finds that scroll-hijacked, pinned sequences disorient visitors, fail more on phones and hide important text.
+**How it works:** The story is the order a system is built in: the devices, the setup, the network, the software, the app. A sticky intro column on wide screens, and a single vertical line whose orange fill grows as each part passes 65% down the screen. Ordinary scrolling, no pinning, no hidden text, no WebGL. With reduced motion, Simple mode or no script the line is fully orange. Spacing, palette and radius follow the existing rules.
+**Copy rules:** Plain business language. Say what it is, what the client gets, then the technical term in brackets. No L-codes, no unexplained jargon. Copy lives in `src/content/services.ts`.
+**Removed:** `StackScene`, `StackSvg`, `StackViewport`, `SystemsWalk`, `src/content/layers.ts`, and the `@react-three/fiber` dependency (`three` stays for the laptop hero).
+
+## D-63 Footer rebuilt as a conversation (12 Dec 2026)
+**Decision:** The footer has no columns, tables or divider lines. Part one is a question, "Have a system in mind?", with the email address as the largest link and an orange "Start a consultation" button, plus phone and WhatsApp. Part two is the logo, a plain sentence about the company, the current time in Malawi (`MalawiClock.tsx`) and three large links with one-line descriptions. Part three is the small print: copyright, Privacy Notice, Back to top and Simple mode. Link hover is a 2px orange underline that grows in width (no scaling, per the banned patterns).
+**Why:** The owner asked for a creative, non-standard arrangement without tabled design or splitting lines. Separation is made with space, scale and weight only. Supersedes D-52 and updates D-59.
+**Kept:** dark ink surface with `data-viewport`, sky for secondary text, orange only for the action and hover, spacing on the 4px scale.
+
+## D-64 Consultation form uses plain language (12 Dec 2026)
+**Decision:** Option labels, step titles and intro were rewritten for non-technical visitors. Option ids are unchanged so the API and email keep working. Examples: "Custom software, a website or an online platform", "Electronic devices or sensors (embedded and IoT hardware)", "Advice on what to choose (IT and technical consultation)". Steps: "What do you need?", "Who are we speaking to?", "Tell us about it". The privacy paragraph is untouched because it was legally reviewed (D-58).

@@ -5,8 +5,6 @@ import type { NextConfig } from "next";
 // are all its own; the form posts to its own /api/consult; the email provider is called by the
 // server, not the browser). So every source is 'self', plus:
 //  - data: and blob: for images (next/image placeholders, canvas),
-//  - nothing extra for the Lab code tool: its worker is the file /lab/code-worker.js, which gets its
-//    own, tighter policy below (no network at all, evaluation allowed for that worker only),
 //  - 'unsafe-inline' for scripts and styles. Next.js writes small inline bootstrap scripts into
 //    statically built pages and React uses inline style attributes. Removing 'unsafe-inline' from
 //    script-src needs a per-request nonce, which forces every page to render on demand (D-57).
@@ -21,7 +19,6 @@ const csp = [
   "img-src 'self' data: blob:",
   "font-src 'self' data:",
   `connect-src 'self'${dev ? " ws: wss:" : ""}`,
-  "worker-src 'self'",
   "media-src 'self'",
   "object-src 'none'",
   "base-uri 'self'",
@@ -46,27 +43,11 @@ const securityHeaders = [
   },
 ];
 
-// The Lab code tool evaluates the visitor's own JavaScript, which needs 'unsafe-eval'. A worker takes
-// its policy from its own response headers, so that allowance lives only on this one file and the
-// site-wide policy above stays free of it. connect-src 'none' also stops the worker making requests.
-// It comes last so it replaces the site-wide policy for this path (Next.js: later rules override).
-const workerPolicy = [
-  "default-src 'none'",
-  "script-src 'self' 'unsafe-eval'",
-  "connect-src 'none'",
-].join("; ");
-
 const nextConfig: NextConfig = {
   // Do not advertise the framework in response headers.
   poweredByHeader: false,
   async headers() {
-    return [
-      { source: "/(.*)", headers: securityHeaders },
-      {
-        source: "/lab/code-worker.js",
-        headers: [{ key: "Content-Security-Policy", value: workerPolicy }],
-      },
-    ];
+    return [{ source: "/(.*)", headers: securityHeaders }];
   },
 };
 

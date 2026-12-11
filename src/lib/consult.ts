@@ -4,18 +4,18 @@
   No dependencies.
 */
 export const SERVICE_OPTIONS = [
-  { id: "software", label: "Custom software or a web platform" },
+  { id: "software", label: "Custom software, a website or an online platform" },
   { id: "android", label: "An Android app" },
-  { id: "embedded", label: "Embedded systems or IoT hardware" },
-  { id: "network", label: "Network design or enterprise hardware setup" },
-  { id: "cctv", label: "CCTV and physical security" },
-  { id: "consultation", label: "IT or technical consultation" },
+  { id: "embedded", label: "Electronic devices or sensors (embedded and IoT hardware)" },
+  { id: "network", label: "A computer network, or business equipment installed and set up" },
+  { id: "cctv", label: "CCTV and security cameras" },
+  { id: "consultation", label: "Advice on what to choose (IT and technical consultation)" },
 ] as const;
 
 export const ORG_OPTIONS = [
   { id: "school", label: "School or education" },
   { id: "small-business", label: "Small business" },
-  { id: "enterprise", label: "Enterprise or organisation" },
+  { id: "enterprise", label: "Large company or organisation" },
   { id: "partner", label: "Partner or reseller" },
   { id: "other", label: "Something else" },
 ] as const;
