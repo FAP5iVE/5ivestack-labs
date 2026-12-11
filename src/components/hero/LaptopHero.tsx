@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef } from "react";
+import { type CSSProperties, Fragment, useEffect, useRef } from "react";
 import { site } from "@/content/site";
 import { reportWebglLost, useTierState } from "@/lib/tier";
 
@@ -15,7 +15,11 @@ import { reportWebglLost, useTierState } from "@/lib/tier";
     into a tall runway with a sticky stage and moves the .hero-screen node into the 3D scene.
     React never re-renders that node, so moving it is safe, and the rig puts it back on teardown.
   - The screen is inert until it is fully open, so hidden links cannot be tabbed to or clicked.
+  - Before the first scroll the closed laptop invites the visitor in (D-61): a teaser line, a
+    breathing sleep light, an occasional lid peek, a live lid-angle readout and click-to-open.
+    The teaser and the cue are hidden by CSS unless the rig is running.
 */
+const teaserWords = site.heroTeaser.line.split(" ");
 export function LaptopHero() {
   const { tier } = useTierState();
   const eligible = tier >= 1;
@@ -119,10 +123,36 @@ export function LaptopHero() {
           >
             Skip the intro
           </a>
-          <p aria-hidden className="hero-cue font-text text-small">
-            <span className="mx-auto mb-2 block h-8 w-0.5 bg-orange" />
-            Scroll to open
-          </p>
+          {/* Idle invitation (D-61): only shown while the 3D laptop is closed (CSS, data-laptop). */}
+          <div className="hero-teaser">
+            <div className="grid-page w-full">
+              <div data-teaser-box className="col-span-full md:col-span-7 lg:col-span-8">
+                <p className="hero-teaser-line font-display font-wide font-bold text-paper">
+                  {teaserWords.map((word, i) => (
+                    <Fragment key={i}>
+                      <span className="hero-word">
+                        <span style={{ "--i": i } as CSSProperties}>{word}</span>
+                      </span>{" "}
+                    </Fragment>
+                  ))}
+                </p>
+                <p className="hero-teaser-sub mt-4 max-w-[var(--measure)] font-text text-body text-sky">
+                  {site.heroTeaser.sub}
+                </p>
+              </div>
+            </div>
+          </div>
+          <button type="button" data-hero-open className="hero-cue font-text text-small">
+            <span aria-hidden className="hero-cue-track">
+              <span className="hero-cue-fill" />
+            </span>
+            <span className="flex items-baseline gap-2">
+              <span data-cue-label>Scroll to open</span>
+              <span aria-hidden data-lid-readout className="hero-cue-readout font-mono text-sky">
+                0°
+              </span>
+            </span>
+          </button>
         </div>
       </div>
     </section>
