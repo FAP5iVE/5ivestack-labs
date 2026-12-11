@@ -1,4 +1,11 @@
 import type { Metadata } from "next";
+import { AboutSection } from "@/components/company/AboutSection";
+import { BookCall } from "@/components/company/BookCall";
+import { FaqSection } from "@/components/company/FaqSection";
+import { HowWeWork } from "@/components/company/HowWeWork";
+import { ProductsSection } from "@/components/company/ProductsSection";
+import { ProofSection } from "@/components/company/ProofSection";
+import { WhoWeHelp } from "@/components/company/WhoWeHelp";
 import { ConsultSection } from "@/components/consult/ConsultSection";
 import { LaptopHero } from "@/components/hero/LaptopHero";
 import { ServicesSection } from "@/components/services/ServicesSection";
@@ -41,7 +48,14 @@ export default function Home() {
       <LaptopHero />
 
       <ServicesSection />
+      <HowWeWork />
+      <WhoWeHelp />
       <WorkSection />
+      <ProofSection />
+      <ProductsSection />
+      <AboutSection />
+      <FaqSection />
+      <BookCall />
       <ConsultSection />
     </main>
   );
