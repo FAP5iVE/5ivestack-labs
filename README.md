@@ -1,79 +1,63 @@
-# 5iveStack Labs website
+# 5iveStack Labs
 
-Bespoke, scroll-driven, phone-first website for 5iveStack Labs (software, Android, embedded and IoT hardware, IT consultation, CCTV and security, networks).
+**Software, websites and systems for Malawian businesses, and the equipment they run on.**
 
-**Status:** milestones M0 (foundation), M1 (scroll and shell) and M2 (hero) written, not yet build-verified. Read `docs/HANDOFF.md` first. It lists what is done, what is unverified, what is left and which questions are still open.
+This repository is the company website for 5iveStack Labs, a registered Malawian technology company. The site has one job: help a visitor understand what we do, see proof that we have done it, and get in touch.
 
-## Where to find things
+## Who the site is for
 
-| Need | File |
+- **Business owners, school leaders and managers** who need a system built or fixed and do not want to learn technical language first.
+- **IT and procurement staff** who need the technical detail to judge us. Every service names the technical term next to the plain description.
+- **Partners and resellers** who want to work with a team that covers the whole job.
+
+## What we do
+
+A working system has several parts. We build and install all of them, so a client deals with one team instead of five.
+
+| Part | What we do |
 |---|---|
-| Current status, remaining work, open questions, change log | `docs/HANDOFF.md` |
-| Every decision with alternatives and reasons | `docs/DECISIONS.md` |
-| Full build plan (milestones, architecture, page structure) | https://claude.ai/artifact/NDUbsn3XwpXhLgS4CvWpre |
-| Design tokens (single source of truth) | `src/app/globals.css` |
-| Draft privacy notice text and legal map | `docs/privacy-notice-draft.md` (the live page is `/privacy`) |
-| Accessibility review | `docs/accessibility-review.md` |
-| Brand pack notes and contrast numbers (copied from the logo package) | `docs/brand-pack-README.txt`, `docs/brand-pack-contrast.txt` |
+| **The devices** | Design electronic devices and sensors (embedded systems and IoT hardware). |
+| **The setup** | Install and configure business equipment, and the software and connections inside devices. |
+| **The network** | Design, install and set up computer networks, and install CCTV and security cameras. |
+| **The software** | Build custom software and full-stack web platforms that grow with the business. |
+| **The app** | Build Android apps (native and cross-platform) and web screens that people can use without training. |
+| **Advice** | IT and technical consultation, so clients choose the right system before they commit to a build. |
 
-## Licence warning
+## What the website contains
 
-The Switzer font in `src/fonts/` is licensed under the ITF Free Font License. **Keep this repository private** and do not share the font files with outside contractors; they must download their own copy from Fontshare. Details: `docs/DECISIONS.md` D-33.
+1. **The opening screen.** A closed laptop that opens as the visitor scrolls. Before the first scroll it already says what the company does, and it invites a click or a scroll. Visitors who prefer less motion, or whose device cannot run the 3D scene, get a plain, fast version with the same words.
+2. **Services.** The five parts above, from the device to the app, joined by one line that fills as you read. Plain words first, technical terms in brackets.
+3. **Selected work.** Real projects with real screenshots, such as SMS Malawi, a school management system, and a live site for Saviour Digital Solutions.
+4. **Start a consultation.** A three-step request form. It asks what the visitor needs, who they are and what they want done, then emails the request to the team. Phone and WhatsApp are always shown as alternatives.
+5. **Footer.** The email address, phone and WhatsApp, the current time in Malawi, and the Privacy Notice.
+6. **Privacy Notice.** A reviewed notice that explains what the site collects and why.
 
-## Requirements
+## How we decide what goes on the site
 
-- Node 22 (`.nvmrc`); Next.js 16 needs Node 20.9 or newer
-- pnpm 10 or newer
+- **Plain language.** Short sentences. Say what the thing is and what the client gets. No jargon without an explanation.
+- **Nothing invented.** No made-up numbers, clients or results. Every claim comes from the company's own facts.
+- **Works for everyone.** Phone first, keyboard friendly, readable colour contrast, and a Simple mode that removes all motion and 3D.
+- **Calm, honest design.** A small palette (paper, ink, orange, cobalt), no gradients, shadows, glows or stock decoration. Orange is reserved for the main action and the signal line.
+- **Fast and private.** The site loads nothing from other websites and uses no advertising or tracking cookies.
 
-## Quick start
+## Brand
 
-```bash
-pnpm install        # creates pnpm-lock.yaml: commit it
-pnpm dev            # http://localhost:3000
-pnpm check          # contrast + banned patterns + lint + typecheck
-pnpm build          # production build
-```
+5iveStack Labs uses orange `#FF5F00` as its primary colour and cobalt blue `#0052CC` as its second. Headings are set in Hubot Sans, body text in Switzer and small technical labels in JetBrains Mono.
 
-## Scripts
+## Where the project's thinking is kept
 
-| Script | What it does |
+| For | Read |
 |---|---|
-| `pnpm check:contrast` | Verifies the palette in `globals.css` is exactly the allowed set and that required text/UI pairs meet WCAG contrast |
-| `pnpm check:banned` | Scans `src/` for banned design patterns (gradients, shadows, cards, off-scale spacing, em dashes, emoji, bounce easing) |
-| `pnpm lint` | ESLint (Next.js core-web-vitals + TypeScript rules) |
-| `pnpm typecheck` | `tsc --noEmit` with strict settings |
-| `pnpm check` | All four, in order. Run before every commit |
+| Where the project stands, what is left and what is open | `docs/HANDOFF.md` |
+| Every design and content decision, with reasons | `docs/DECISIONS.md` |
+| What the Principles section still needs from the owner | `docs/principles-brief.md` |
+| How the site meets accessibility standards | `docs/accessibility-review.md` |
+| The legal basis for the Privacy Notice | `docs/privacy-notice-draft.md` |
 
-## Structure (M0 to M2)
+## Licence note
 
-```
-src/app/        layout.tsx, page.tsx (home), tokens/page.tsx (developer-only proof sheet), globals.css (tokens), icons
-src/components/hero/   StackViewport, StackSvg, StackScene, SystemsWalk (five-layer hero and Systems walk)
-src/components/work/   WorkSection (selected work with real screenshots)
-src/components/consult/   ConsultSection, ConsultForm (consultation form, switched off until activated)
-src/components/lab/   LabSection, ToolLauncher, CoveragePlanner (CCTV coverage planner), SignalScope (sampling explorer)
-src/app/api/consult/   route.ts (sends the request email)
-src/app/privacy/   page.tsx (Privacy Notice)
-src/components/shell/  Header, CommandPalette, ScrollEngine, Footer, SimpleModeToggle
-src/lib/        tier.ts (rendering tier, Simple mode), scroll.ts (Lenis instance and lock), consult.ts and consult-config.ts (form validation and on/off switch)
-src/content/    nav.ts, site.ts (contact and placeholder copy), layers.ts (the five layers), work.ts (projects), privacy.ts (facts the notice needs)
-src/fonts/      Hubot Sans, Switzer and JetBrains Mono woff2 + licences (bundled by next/font/local)
-public/brand/   selected logo SVGs and 192/512 icons (full pack is NOT in the repo)
-public/work/    WebP screenshots for the Work section
-scripts/        check-contrast.mjs, check-banned.mjs
-docs/           HANDOFF.md, DECISIONS.md, brand pack notes
-```
+The Switzer font in `src/fonts/` is licensed under the ITF Free Font License. Keep this repository private and do not pass the font files to outside parties; they must download their own copy.
 
-Further folders are created by the milestone that first needs them.
+## Contact
 
-## Design rules in one paragraph
-
-Light page (`paper`) with dark instrument viewports (`ink`) used only for live WebGL canvases. Colours are exactly: paper, ink, ink-muted, rule, orange `#FF5F00`, cobalt `#0052CC`, and the restricted sky. No cards, gradients, glows, shadows, bounce easing, emoji or em dashes. Spacing only from the 4/8/12/16/24/32/48/64/96/128 px scale. Phones are first-class: design at 360px, tap targets at least 44px, no hover-only interaction. Full reasoning is in `docs/DECISIONS.md`.
-
-## Environment
-
-The consultation form uses four variables, listed with explanations in `.env.example`: `CONSULT_ENABLED`, `RESEND_API_KEY`, `CONSULT_TO`, `CONSULT_FROM`. Put them in Vercel (Project Settings, Environment Variables) and in a local `.env.local`; never commit real values. The form stays hidden until they are set, the privacy notice is marked reviewed, and the site is redeployed. Steps: `docs/HANDOFF.md` section 5a. `SITE_INDEXABLE` (default false) is the switch that lets search engines index the site; see section 5b. `.env.local` is your own copy (never committed).
-
-## Deployment
-
-Vercel. Not configured yet (HANDOFF A-05).
+Email [fivestacklabs@gmail.com](mailto:fivestacklabs@gmail.com), call or message on WhatsApp at +265 991 974 388. Live site: https://5ivestack-labs.vercel.app

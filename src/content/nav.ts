@@ -10,8 +10,7 @@ export type NavItem = {
     (none outstanding)
 */
 export const navItems: readonly NavItem[] = [
-  { label: "Systems", href: "#systems", keywords: ["layers", "services", "what we do", "hardware", "software"] },
+  { label: "Services", href: "#services", keywords: ["systems", "layers", "what we do", "hardware", "software"] },
   { label: "Work", href: "#work", keywords: ["projects", "portfolio", "case studies", "sms malawi", "saviour"] },
-  { label: "Lab", href: "#lab", keywords: ["tools", "experiments", "demo", "cctv", "planner", "coverage", "sensor", "sampling", "adc", "reliability", "capacity", "contrast", "accessibility", "code", "javascript"] },
   { label: "Consult", href: "#consult", keywords: ["contact", "quote", "enquiry", "request", "talk"] },
 ];

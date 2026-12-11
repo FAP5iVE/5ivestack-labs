@@ -21,8 +21,8 @@ export function ConsultSection() {
             Start a consultation
           </h2>
           <p className="mt-4 max-w-[var(--measure)] text-body text-ink-muted">
-            Tell us what you need. We reply by email, and we can follow up by phone or WhatsApp if
-            you prefer.
+            Tell us what you need in three short steps. We reply by email, and we can follow up by
+            phone or WhatsApp if you prefer.
           </p>
         </div>
         <div className="relative col-span-full lg:col-span-8">

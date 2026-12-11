@@ -273,7 +273,8 @@
     pointer-events: none;
   }
   .hero-cue,
-  .hero-skip {
+  .hero-skip,
+  .hero-teaser {
     display: none;
   }
 
@@ -312,19 +313,109 @@
     height: var(--screen-h);
     z-index: 2;
   }
-  .hero-root[data-laptop="on"] .hero-cue {
+  /*
+    Idle invitation (D-61). Shown only while the 3D laptop runs and is not flat.
+    --hero-p is the scroll progress and --lid the lid angle (0 shut, 1 fully open), both written
+    by laptopRig.ts. The teaser leaves as soon as scrolling starts; the cue stays while the lid
+    opens (its readout counts the angle) and leaves before the camera flies in.
+  */
+  .hero-root[data-laptop="on"] .hero-teaser {
     display: block;
     position: absolute;
     left: 0;
     right: 0;
-    bottom: 1.5rem;
+    top: 3rem;
     z-index: 3;
-    text-align: center;
-    opacity: max(0, calc(1 - var(--hero-p, 0) * 12));
     pointer-events: none;
+    opacity: max(0, calc(1 - var(--hero-p, 0) * 10));
+    transform: translateY(calc(var(--hero-p, 0) * -16rem));
   }
-  .hero-root[data-laptop="on"][data-flat="true"] .hero-cue {
+  .hero-teaser-line {
+    font-size: var(--text-display);
+    line-height: var(--text-display--line-height);
+    letter-spacing: var(--text-display--letter-spacing);
+  }
+  /* On short screens the teaser steps down a size so the laptop keeps room below it. */
+  @media (max-height: 50rem) {
+    .hero-teaser-line {
+      font-size: var(--text-headline);
+      line-height: var(--text-headline--line-height);
+    }
+  }
+  .hero-word {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: top;
+    padding-bottom: 0.1em; /* room for descenders inside the mask */
+    margin-bottom: -0.1em;
+  }
+  .hero-word > span {
+    display: inline-block;
+    transform: translateY(110%);
+    animation: hero-word-in 900ms var(--ease-out-expo) forwards;
+    animation-delay: calc(150ms + var(--i, 0) * 60ms);
+  }
+  .hero-teaser-sub {
+    opacity: 0;
+    animation: hero-fade-in 700ms var(--ease-out-power) 650ms forwards;
+  }
+  @keyframes hero-word-in {
+    to {
+      transform: translateY(0);
+    }
+  }
+  @keyframes hero-fade-in {
+    to {
+      opacity: 1;
+    }
+  }
+
+  .hero-root[data-laptop="on"] .hero-cue {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    position: absolute;
+    left: 50%;
+    bottom: 1rem;
+    z-index: 3;
+    min-height: 2.75rem;
+    padding: 0.5rem 1rem;
+    transform: translateX(-50%);
+    color: var(--color-paper);
+    cursor: pointer;
+    opacity: 0;
+    animation: hero-fade-in 700ms var(--ease-out-power) 900ms forwards;
+  }
+  /* The cue hands its opacity to scroll once the entrance has played. */
+  .hero-root[data-laptop="on"][data-idle-ready="true"] .hero-cue {
+    animation: none;
+    opacity: max(0, calc(1 - (var(--hero-p, 0) - 0.3) * 10));
+  }
+  .hero-root[data-laptop="on"][data-flat="true"] .hero-cue,
+  .hero-root[data-laptop="on"][data-flat="true"] .hero-teaser {
     display: none;
+  }
+  /* A 2px track whose orange fill is the lid angle, so the cue and the laptop move together. */
+  .hero-cue-track {
+    display: block;
+    position: relative;
+    width: 2px;
+    height: 2rem;
+    overflow: hidden;
+    background: var(--color-ink-muted);
+  }
+  .hero-cue-fill {
+    position: absolute;
+    inset: 0;
+    background: var(--color-orange);
+    transform-origin: top;
+    transform: scaleY(max(0.12, var(--lid, 0)));
+  }
+  .hero-cue-readout {
+    min-width: 4ch;
+    text-align: left;
+    font-variant-numeric: tabular-nums;
   }
   .hero-root[data-laptop="on"] .hero-skip {
     display: block;
