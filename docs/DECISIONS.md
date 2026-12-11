@@ -367,3 +367,10 @@ Source of the original plan: https://claude.ai/artifact/NDUbsn3XwpXhLgS4CvWpre (
 
 ## D-64 Consultation form uses plain language (12 Dec 2026)
 **Decision:** Option labels, step titles and intro were rewritten for non-technical visitors. Option ids are unchanged so the API and email keep working. Examples: "Custom software, a website or an online platform", "Electronic devices or sensors (embedded and IoT hardware)", "Advice on what to choose (IT and technical consultation)". Steps: "What do you need?", "Who are we speaking to?", "Tell us about it". The privacy paragraph is untouched because it was legally reviewed (D-58).
+
+## D-66 Business sections added, gated on real content (12 Dec 2026)
+**Decision:** Following the section advice given to the owner, seven sections were built and wired into the home page in this order: Services, How we work, Who we help, Work, Proof, Products, About, Questions, Talk to us (book a call), Consult. All copy and data live in `src/content/company.ts`.
+**Rule:** Nothing is invented. How we work (four steps), Who we help (three groups, only SMS Malawi named as an example) and Talk to us (WhatsApp, phone, optional `meetingUrl`) are written now and visible. Proof, Products, About and team, and Questions render nothing until the owner supplies entries (`ready` flags), so the live page never shows empty boxes or "coming soon". Questions are listed without answers; only answered ones show. The About and Questions nav links appear automatically once those sections have content.
+**Owner to supply:** true figures and agreed quotes (Proof), the company story and people (About), answers to the five listed questions (cost, time, support, outside Malawi, code ownership), any packaged products, and an optional booking link. Also confirm the four "How we work" steps match how you really work.
+**Rules kept:** no cards, gradients, shadows or scaling; FAQ uses native `details` (works without script and by keyboard); sections are separated by space, not lines.
+
