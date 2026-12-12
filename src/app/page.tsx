@@ -49,9 +49,9 @@ export default function Home() {
       <ServicesSection />
       <HowWeWork />
       <WhoWeHelp />
+      <ProductsSection />
       <WorkSection />
       <ProofSection />
-      <ProductsSection />
       <AboutTeaser />
       <FaqSection />
       <ConsultSection />

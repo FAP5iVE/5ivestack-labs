@@ -26,7 +26,7 @@ export const projects: readonly WorkProject[] = [
     slug: "sms-malawi",
     name: "Chikangawa Hills Academy",
     summary:
-      "A complete school management system, set up as the school's own: its name, colours and website, built around its needs and size. Administrators, teachers, finance officers and students each work from their own dashboard, covering administration, academics, fees, communication, student services and online admissions.",
+      "5iveStack School ERP, set up as the school's own: its name, colours and website, built around its needs and size. Administrators, teachers, finance officers and students each work from their own dashboard, covering administration, academics, fees, communication, student services and online admissions.",
     liveUrl: "https://sms-malawi.vercel.app",
     images: [
       {

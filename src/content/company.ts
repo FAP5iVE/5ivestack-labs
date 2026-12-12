@@ -136,10 +136,18 @@ export const about = {
   },
 } as const;
 
-export type Product = { name: string; summary: string; href?: string };
+export type Product = { name: string; summary: string; href?: string; linkLabel?: string };
 
 /** Products sold as products rather than built to order. Empty = section hidden. */
-export const products: readonly Product[] = [];
+export const products: readonly Product[] = [
+  {
+    name: "5iveStack School ERP",
+    summary:
+      "One system for the whole school: admissions, academics, fees, communication and student services. It is set up as your school's own, with your name, colours and website, and built around your needs and size. Administrators, teachers, finance officers and students each work from their own dashboard.",
+    href: "#work",
+    linkLabel: "See it at Chikangawa Hills Academy",
+  },
+];
 
 // What is ready to show. Components and the nav read these, so a section appears only when it has content.
 export const ready = {

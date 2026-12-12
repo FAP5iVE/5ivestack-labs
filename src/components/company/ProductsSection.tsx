@@ -12,7 +12,7 @@ export function ProductsSection() {
             id="products-title"
             className="mt-4 font-display font-wide text-headline font-semibold lg:text-display"
           >
-            Ready to use, ready to adapt.
+            A product you can make your own.
           </h2>
         </div>
         <ul className="col-span-full grid gap-y-12 lg:col-span-7">
@@ -25,7 +25,7 @@ export function ProductsSection() {
                   href={p.href}
                   className="mt-3 inline-flex min-h-11 items-center border-b-2 border-orange text-body font-medium"
                 >
-                  Learn more about {p.name}
+                  {p.linkLabel ?? `Learn more about ${p.name}`}
                 </a>
               ) : null}
             </li>
