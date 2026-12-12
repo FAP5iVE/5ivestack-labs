@@ -25,18 +25,19 @@ A working system has several parts. We build and install all of them, so a clien
 
 ## What the website contains
 
-1. **The opening screen.** A closed laptop that opens as the visitor scrolls. Before the first scroll it already says what the company does, and it invites a click or a scroll. Visitors who prefer less motion, or whose device cannot run the 3D scene, get a plain, fast version with the same words.
+1. **The opening screen.** A closed laptop that opens as the visitor scrolls. Before the first scroll it already says what the company does, and it invites a click or a scroll. Visitors on a slow connection, a low-memory device or a reduced-motion setting automatically get a plain, fast version with a photo and the same words.
 2. **Services.** The five parts above, from the device to the app, joined by one line that fills as you read. Plain words first, technical terms in brackets.
-3. **Selected work.** Real projects with real screenshots, such as SMS Malawi, a school management system, and a live site for Saviour Digital Solutions.
+3. **Our work.** Real projects shown in a browser frame with a tab for each screen, such as SMS Malawi and a live site for Saviour Digital Solutions.
 4. **Start a consultation.** A three-step request form. It asks what the visitor needs, who they are and what they want done, then emails the request to the team. Phone and WhatsApp are always shown as alternatives.
-5. **Footer.** The email address, phone and WhatsApp, the current time in Malawi, and the Privacy Notice.
-6. **Privacy Notice.** A reviewed notice that explains what the site collects and why.
+5. **About.** A short introduction and the team on the home page, with the full story, vision, mission and team on its own page.
+6. **Footer.** The email address, phone and WhatsApp, the current time in Malawi, and the Privacy Notice.
+7. **Privacy Notice.** A reviewed notice that explains what the site collects and why.
 
 ## How we decide what goes on the site
 
 - **Plain language.** Short sentences. Say what the thing is and what the client gets. No jargon without an explanation.
 - **Nothing invented.** No made-up numbers, clients or results. Every claim comes from the company's own facts.
-- **Works for everyone.** Phone first, keyboard friendly, readable colour contrast, and a Simple mode that removes all motion and 3D.
+- **Works for everyone.** Phone first, keyboard friendly, readable colour contrast, and a hero that switches itself to a plain photo version on slow connections, low-memory devices and for visitors who prefer less motion.
 - **Calm, honest design.** A small palette (paper, ink, orange, cobalt), no gradients, shadows, glows or stock decoration. Orange is reserved for the main action and the signal line.
 - **Fast and private.** The site loads nothing from other websites and uses no advertising or tracking cookies.
 

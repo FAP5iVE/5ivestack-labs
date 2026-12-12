@@ -1,68 +1,54 @@
 import { projects } from "@/content/work";
-import { CoverFlow } from "./CoverFlow";
+import { ProjectViewer } from "./ProjectViewer";
 
 /*
-  Selected work (decisions D-37 and D-53). Each project is a text column plus its real
-  screenshots, shown by CoverFlow as a curved 3D ribbon (or, in Simple mode and for
-  reduced motion, the plain swipeable strip). No cards: hairline rules only. Screenshots
-  are content and keep a thin border so light pages stay visible on the light background.
+  Our work (decisions D-37, rebuilt in D-67). Each project is a short text column beside its real
+  screens in a browser frame (ProjectViewer). Separated by space, no cards, no ribbons. Add a
+  project in src/content/work.ts and it appears here. When there are four or more, or real
+  outcomes to report, give each its own page (/work/[slug]) and keep a short list here.
 */
 export function WorkSection() {
   return (
-    <section
-      id="work"
-      aria-labelledby="work-title"
-      className="mt-24 border-t border-rule pt-16"
-    >
-      <div className="grid-page gap-y-12">
-        <h2
-          id="work-title"
-          className="col-span-full font-display text-headline font-semibold"
-        >
-          Selected work
-        </h2>
+    <section id="work" aria-labelledby="work-title" className="mt-24 scroll-mt-24 pt-16">
+      <div className="grid-page gap-y-16">
+        <div className="col-span-full lg:col-span-8">
+          <p className="text-small font-medium text-cobalt">Our work</p>
+          <h2
+            id="work-title"
+            className="mt-4 font-display font-wide text-headline font-semibold lg:text-display"
+          >
+            Systems we have built.
+          </h2>
+        </div>
 
         {projects.map((project) => (
           <article
             key={project.slug}
             aria-labelledby={`work-${project.slug}`}
-            className="col-span-full border-t border-rule pt-8 lg:grid lg:grid-cols-12 lg:gap-x-8"
+            className="col-span-full grid gap-y-8 lg:grid-cols-12 lg:gap-x-8"
           >
             <div className="lg:col-span-4">
-              <h3
-                id={`work-${project.slug}`}
-                className="font-display text-title font-semibold"
-              >
-                {project.name}
-              </h3>
-              <p className="mt-4 max-w-[var(--measure)] text-body text-ink-muted">
-                {project.summary}
-              </p>
-              <dl className="mt-6">
-                <div className="grid grid-cols-[6rem_1fr] gap-4 border-t border-rule py-3">
-                  <dt className="text-small text-ink-muted">Role</dt>
-                  <dd className="text-body">{project.role}</dd>
-                </div>
+              <div className="lg:sticky lg:top-[calc(var(--header-h)+var(--safe-top)+2rem)]">
+                <h3 id={`work-${project.slug}`} className="font-display text-title font-semibold">
+                  {project.name}
+                </h3>
+                <p className="mt-4 max-w-[var(--measure)] text-body text-ink-muted">
+                  {project.summary}
+                </p>
+                <p className="mt-6 text-body">
+                  <span className="text-ink-muted">Our role: </span>
+                  {project.role}
+                </p>
                 {project.builtWith ? (
-                  <div className="grid grid-cols-[6rem_1fr] gap-4 border-t border-rule py-3">
-                    <dt className="text-small text-ink-muted">Built with</dt>
-                    <dd className="text-body">{project.builtWith}</dd>
-                  </div>
+                  <p className="mt-1 text-body">
+                    <span className="text-ink-muted">Built with: </span>
+                    {project.builtWith}
+                  </p>
                 ) : null}
-              </dl>
-              <a
-                href={project.liveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-4 inline-flex min-h-11 items-center text-body text-cobalt underline underline-offset-4"
-              >
-                Visit the live site
-                <span className="sr-only"> for {project.name} (opens in a new tab)</span>
-              </a>
+              </div>
             </div>
-
-            <div className="mt-8 lg:col-span-8 lg:mt-0">
-              <CoverFlow name={project.name} images={project.images} />
+            <div className="lg:col-span-8">
+              <ProjectViewer name={project.name} liveUrl={project.liveUrl} images={project.images} />
             </div>
           </article>
         ))}

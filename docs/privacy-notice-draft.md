@@ -85,7 +85,6 @@ We process personal data in line with the Data Protection Act, 2024 of Malawi (A
 | **Messages you send us** by email, phone or WhatsApp: your contact details and what you tell us | To reply to you and keep a record of our conversation | The same as above |
 | **Technical data** when you visit the site: IP address, browser and device type, pages requested, date and time | To keep the site secure and working, and to find and fix faults | Our legitimate interests in running a secure website (Act, section 8(2)(b)(vii); GDPR Article 6(1)(f)) |
 | **Form-abuse checks**: a hidden field and the time taken to complete the form | To block automated spam | Our legitimate interests, as above |
-| **Your display choice**: if you turn on Simple mode, a setting is saved in your own browser | To remember that choice. It is stored on your device only and is not used to identify or track you | Needed to provide the feature you asked for |
 
 We do not use advertising cookies or analytics tools on this site at present. If that changes, we will update this notice before we begin.
 

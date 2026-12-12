@@ -1,24 +1,25 @@
 import { ready } from "@/content/company";
 
+/*
+  One list feeds the header, the Menu and the footer. Hrefs are absolute ("/#services" or "/about")
+  so every link works from any page, including /about and /privacy. Only things that exist belong
+  here; Questions appears once it has answers (src/content/company.ts).
+*/
 export type NavItem = {
   label: string;
-  href: `#${string}`;
-  keywords?: string[];
+  href: string;
+  /** One line shown in the Menu and the footer. */
+  description: string;
 };
 
-/*
-  Only sections that exist on the page belong here (header links and the command
-  palette both read this list). Planned items, to add as their milestone lands:
-    (none outstanding)
-*/
 const all: (NavItem & { show: boolean })[] = [
-  { label: "Services", href: "#services", keywords: ["systems", "layers", "what we do", "hardware", "software"], show: true },
-  { label: "Work", href: "#work", keywords: ["projects", "portfolio", "case studies", "sms malawi", "saviour"], show: true },
-  { label: "About", href: "#about", keywords: ["team", "story", "who we are"], show: ready.about },
-  { label: "Questions", href: "#faq", keywords: ["faq", "cost", "price", "support"], show: ready.faq },
-  { label: "Consult", href: "#consult", keywords: ["contact", "quote", "enquiry", "request", "talk", "whatsapp", "call"], show: true },
+  { label: "Services", href: "/#services", description: "What we build and install", show: true },
+  { label: "Work", href: "/#work", description: "Systems we have built", show: true },
+  { label: "About", href: "/about", description: "Our story and the team", show: true },
+  { label: "Questions", href: "/#faq", description: "Cost, time and support", show: ready.faq },
+  { label: "Consult", href: "/#consult", description: "Ask for advice or a quote", show: true },
 ];
 
 export const navItems: readonly NavItem[] = all
   .filter((item) => item.show)
-  .map(({ label, href, keywords }) => ({ label, href, keywords }));
+  .map(({ label, href, description }) => ({ label, href, description }));

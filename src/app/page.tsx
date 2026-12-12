@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import { AboutSection } from "@/components/company/AboutSection";
-import { BookCall } from "@/components/company/BookCall";
+import { AboutTeaser } from "@/components/company/AboutTeaser";
 import { FaqSection } from "@/components/company/FaqSection";
 import { HowWeWork } from "@/components/company/HowWeWork";
 import { ProductsSection } from "@/components/company/ProductsSection";
@@ -53,9 +52,8 @@ export default function Home() {
       <WorkSection />
       <ProofSection />
       <ProductsSection />
-      <AboutSection />
+      <AboutTeaser />
       <FaqSection />
-      <BookCall />
       <ConsultSection />
     </main>
   );

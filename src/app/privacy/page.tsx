@@ -55,11 +55,6 @@ const collected = [
     why: "To block automated spam.",
     basis: "Our legitimate interests, as above.",
   },
-  {
-    what: "Your display choice: if you turn on Simple mode, a setting is saved in your own browser.",
-    why: "To remember that choice. It is stored on your device only and is not used to identify or track you.",
-    basis: "Needed to provide the feature you asked for.",
-  },
 ] as const;
 
 export default function PrivacyPage() {

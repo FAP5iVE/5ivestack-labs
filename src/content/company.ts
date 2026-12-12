@@ -71,33 +71,75 @@ export type FaqItem = { question: string; answer?: string };
  * the section is hidden until at least one is answered.
  */
 export const faq: readonly FaqItem[] = [
-  { question: "How much does it cost?" },
-  { question: "How long does it take?" },
-  { question: "What support do we get after launch?" },
+  {
+    question: "How much does it cost?",
+    answer:
+      "Every project is priced to its scope. After a first conversation we send a written plan and quote, shaped around your goals and budget, so you know the cost before any work begins.",
+  },
+  {
+    question: "How long does it take?",
+    answer:
+      "It depends on what we are building. The plan sets out the stages and the timeline, and we agree both with you before work starts.",
+  },
+  {
+    question: "Do you support what you build?",
+    answer:
+      "Yes. We stay with the work after delivery: training your team, fixing problems and making changes as your needs grow.",
+  },
+  // Waiting for the owner's answers. Not shown until an answer is added.
   { question: "Do you work outside Malawi?" },
   { question: "Who owns the code and the system when it is finished?" },
 ];
 
-export type Person = { name: string; role: string; about?: string };
+export type Person = { name: string; role: string; about: string };
 
-/** About and team. Story as short paragraphs. Empty = section hidden. */
-export const about: { story: readonly string[]; people: readonly Person[] } = {
-  story: [],
-  people: [],
-};
+/** About and team (D-67). Shown on /about, with the names also on the home page. */
+export const about = {
+  lead: "5iveStack Labs is an engineering and technology company based in Blantyre, Malawi. We design and build software, web platforms, electronic systems and networks, and the hardware that connects them, for businesses, institutions and individuals.",
+  story: [
+    "We believe technology should do more than work. It should improve how people do their jobs and open up new possibilities. So every solution is shaped around the client's goals and budget, and we stay with it from first concept through design, development and deployment to ongoing support.",
+  ],
+  vision:
+    "To become a leading hub for engineering and technological innovation, building solutions that advance communities and help create a more connected, technology-driven world.",
+  mission:
+    "To engineer reliable, accessible technology that solves real problems, and to help businesses and institutions turn ideas into lasting impact through excellence in software, electronics and systems engineering.",
+  teamLead:
+    "Our managing team combines software, web and application engineering to turn ideas into products that work and matter.",
+  people: [
+    {
+      name: "Fyaupi Guthrie Mwenelupembe",
+      role: "Founder and Lead Developer",
+      about:
+        "Leads our technical direction and product development, turning ideas into software and technology solutions through engineering and design.",
+    },
+    {
+      name: "Joseph Limbani Simwaka",
+      role: "Co-founder and Web Developer",
+      about:
+        "Builds modern, responsive web experiences that give businesses and institutions a strong digital presence.",
+    },
+    {
+      name: "Leah Lusinje",
+      role: "Application and Desktop Developer",
+      about:
+        "Builds reliable mobile and desktop applications that simplify processes, raise productivity and meet real needs.",
+    },
+  ] as readonly Person[],
+  closing: {
+    title: "From an idea to a working solution.",
+    text: "Whether you are a startup building a first product, a business ready to grow, or an institution that needs a smarter system, we are ready to build with you.",
+    action: "Let's build something that moves you forward.",
+  },
+} as const;
 
 export type Product = { name: string; summary: string; href?: string };
 
 /** Products sold as products rather than built to order. Empty = section hidden. */
 export const products: readonly Product[] = [];
 
-/** Optional link for booking a call (a calendar page). Leave empty to show WhatsApp, phone and email only. */
-export const meetingUrl = "";
-
 // What is ready to show. Components and the nav read these, so a section appears only when it has content.
 export const ready = {
   proof: proof.stats.length > 0 || proof.quotes.length > 0,
   faq: faq.some((f) => f.answer),
-  about: about.story.length > 0 || about.people.length > 0,
   products: products.length > 0,
 } as const;

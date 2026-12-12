@@ -5,6 +5,8 @@
   they have permission to show these projects.
 */
 export type WorkImage = {
+  /** Short name for the tab under the screen. */
+  label: string;
   src: string;
   width: number;
   height: number;
@@ -32,24 +34,28 @@ export const projects: readonly WorkProject[] = [
     liveUrl: "https://sms-malawi.vercel.app",
     images: [
       {
+        label: "School website",
         src: "/work/sms-malawi/school-website-home.webp",
         width: 1400,
         height: 712,
         alt: "Public website of Chikangawa Hills Academy, a boarding and day secondary school, showing the school building behind the school name and two buttons.",
       },
       {
+        label: "Sign in, dark",
         src: "/work/sms-malawi/portal-sign-in-dark.webp",
         width: 1400,
         height: 712,
         alt: "SMS Malawi portal sign-in page in dark mode, with a hill-contour illustration and a sign-in form for authorised students and staff.",
       },
       {
+        label: "Sign in, light",
         src: "/work/sms-malawi/portal-sign-in-light.webp",
         width: 1400,
         height: 712,
         alt: "The same sign-in page in light mode.",
       },
       {
+        label: "Admissions form",
         src: "/work/sms-malawi/student-application-form.webp",
         width: 1400,
         height: 714,
@@ -67,24 +73,28 @@ export const projects: readonly WorkProject[] = [
     liveUrl: "https://saviourdigitalsolutions.netlify.app/",
     images: [
       {
+        label: "Home",
         src: "/work/saviour/home-hero.webp",
         width: 1400,
         height: 695,
         alt: "Saviour Digital Solutions home page with the headline 'Your business, online and easy to find.' and buttons to get a free quote or see their work.",
       },
       {
+        label: "Services",
         src: "/work/saviour/services.webp",
         width: 1400,
         height: 677,
         alt: "Services page listing website design and development, starter sites for small businesses, online shops and Google Business Profile setup.",
       },
       {
+        label: "Packages",
         src: "/work/saviour/packages.webp",
         width: 1400,
         height: 679,
         alt: "Packages page with three pricing tiers named Starter, Business and Growth.",
       },
       {
+        label: "Contact",
         src: "/work/saviour/footer-contact.webp",
         width: 1400,
         height: 688,

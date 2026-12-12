@@ -1,12 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import { navItems } from "@/content/nav";
-import { CommandPalette } from "./CommandPalette";
+import { SiteMenu } from "./SiteMenu";
 
 /*
   Sticky header. Height is 4rem plus the top safe-area inset (--header-h in
   globals.css). Links show from lg upward; below that, the Menu button opens
-  the command palette as a full-screen sheet. The orange bar is the page
+  the Menu, a full-screen sheet. The orange bar is the page
   progress indicator, driven by --page-progress (see ScrollEngine).
 */
 export function Header() {
@@ -29,17 +29,17 @@ export function Header() {
               <ul className="flex items-center gap-8">
                 {navItems.map((item) => (
                   <li key={item.href}>
-                    <a
+                    <Link
                       href={item.href}
                       className="inline-flex min-h-11 items-center text-body underline-offset-4 hover:underline"
                     >
                       {item.label}
-                    </a>
+                    </Link>
                   </li>
                 ))}
               </ul>
             </nav>
-            <CommandPalette />
+            <SiteMenu />
           </div>
         </div>
       </div>

@@ -3,7 +3,6 @@ import Link from "next/link";
 import { navItems } from "@/content/nav";
 import { site } from "@/content/site";
 import { MalawiClock } from "./MalawiClock";
-import { SimpleModeToggle } from "./SimpleModeToggle";
 
 /*
   Footer (decision D-63, replacing D-52). Dark ink, like the dark viewports. It is built like a
@@ -14,12 +13,6 @@ import { SimpleModeToggle } from "./SimpleModeToggle";
   Orange is the signal (the action and the hover marker); colours on ink follow D-05.
   Links to sections use "/#id" so they also work from /privacy.
 */
-
-const destinations: Record<string, string> = {
-  "#services": "What we build and install",
-  "#work": "Projects we have built",
-  "#consult": "Ask for advice or a quote",
-};
 
 const smallLink =
   "inline-flex min-h-11 items-center text-small text-sky underline-offset-4 transition-colors duration-300 hover:text-paper hover:underline";
@@ -88,7 +81,7 @@ export function Footer() {
           <ul className="flex flex-col gap-2">
             {navItems.map((item) => (
               <li key={item.href}>
-                <Link href={`/${item.href}`} className="group block py-2">
+                <Link href={item.href} className="group block py-2">
                   <span className="inline-block font-display text-title font-semibold">
                     {item.label}
                     <span
@@ -96,7 +89,7 @@ export function Footer() {
                       className="block h-0.5 w-0 bg-orange transition-[width] duration-300 ease-[var(--ease-out-expo)] group-hover:w-full group-focus-visible:w-full"
                     />
                   </span>
-                  <span className="block text-small text-sky">{destinations[item.href]}</span>
+                  <span className="block text-small text-sky">{item.description}</span>
                 </Link>
               </li>
             ))}
@@ -117,9 +110,6 @@ export function Footer() {
               <path d="M8 13V3M3 7l5-5 5 5" />
             </svg>
           </a>
-          <div className="w-full md:w-auto">
-            <SimpleModeToggle onDark />
-          </div>
         </div>
       </div>
     </footer>
