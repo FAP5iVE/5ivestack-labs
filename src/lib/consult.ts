@@ -14,7 +14,7 @@ export const SERVICE_OPTIONS = [
 
 export const ORG_OPTIONS = [
   { id: "school", label: "School or education" },
-  { id: "small-business", label: "Small business" },
+  { id: "small-business", label: "Business" },
   { id: "enterprise", label: "Large company or organisation" },
   { id: "partner", label: "Partner or reseller" },
   { id: "other", label: "Something else" },

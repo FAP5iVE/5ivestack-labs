@@ -44,12 +44,12 @@ export const audiences: readonly Audience[] = [
     example: "SMS Malawi",
   },
   {
-    who: "Small businesses",
+    who: "Businesses",
     problem:
       "Sales, stock and customer records live in notebooks or separate files, so it is hard to see how the business is doing. We build a simple system around how you already work.",
   },
   {
-    who: "Larger organisations",
+    who: "Large organisations",
     problem:
       "Several sites, devices and teams need to work together safely. We connect the network, cameras, equipment and software, and we advise on what to buy.",
   },
@@ -127,7 +127,7 @@ export const about = {
   ] as readonly Person[],
   careers: {
     title: "Build technology that matters with us.",
-    text: "We are a small team of engineers in Blantyre. If you build software, web or mobile products, or work with electronics and networks, we would like to hear from you.",
+    text: "We are a team of engineers in Blantyre. If you build software, web or mobile products, or work with electronics and networks, we would like to hear from you.",
     howTo: "Send your CV and a few lines about something you have built.",
     noRoles: "No roles are listed at the moment, but we welcome applications.",
     action: "Send your CV",
