@@ -5,100 +5,137 @@ import { site } from "@/content/site";
 import { MalawiClock } from "./MalawiClock";
 
 /*
-  Footer (decision D-63, replacing D-52). Dark ink, like the dark viewports. It is built like a
-  conversation rather than a directory: one question, the email address set as the answer in
-  display type, then a short list of places to go and a quiet legal line. There are no columns
-  of links, no table-like rows and no dividing lines: groups are separated by space and by size.
-  The five parts follow a size order (statement, address, destinations, small print).
-  Orange is the signal (the action and the hover marker); colours on ink follow D-05.
-  Links to sections use "/#id" so they also work from /privacy.
+  Footer (decision D-76, replacing D-63). Dark ink, like the dark viewports. Three parts, top to
+  bottom: the invitation with the ways to reach us, the brand with its links grouped under plain
+  titles, and one line of small print. Groups are separated by space and by size, not by rules.
+  Links to sections use "/#id" so they also work from /privacy. The page links come from
+  navItems, so the footer never lists something the header and Menu do not.
+  Orange is the signal (the underline under the address); colours on ink follow D-05.
 */
 
-const smallLink =
+const linkClass =
   "inline-flex min-h-11 items-center text-small text-sky underline-offset-4 transition-colors duration-300 hover:text-paper hover:underline";
+
+const byLabel = (labels: readonly string[]) =>
+  labels.flatMap((label) => navItems.filter((item) => item.label === label));
+
+const groups = [
+  { title: "What we do", links: byLabel(["Services", "Work"]) },
+  { title: "Company", links: byLabel(["About", "Team", "Questions"]) },
+];
 
 export function Footer() {
   const year = new Date().getFullYear();
+  const consult = byLabel(["Consult"])[0];
   return (
     <footer data-viewport className="mt-24 bg-ink text-paper">
       <div className="grid-page gap-y-16 pb-12 pt-16 md:pt-24">
-        {/* 1. The question and the answer */}
-        <div className="col-span-full lg:col-span-11">
-          <p className="text-small font-medium text-sky">Start a project</p>
-          <p className="mt-4 font-display font-wide text-headline font-bold md:text-display">
-            Have a system in mind?
-          </p>
-          <a
-            href={site.emailEnquiryHref}
-            className="mt-4 inline-block min-h-11 border-b-4 border-orange font-display text-title font-semibold [overflow-wrap:anywhere] transition-colors duration-300 hover:text-sky md:text-headline lg:text-display"
-          >
-            {site.email}
-          </a>
-          <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-2">
-            <a href={site.phoneHref} className="inline-flex min-h-11 items-center text-body text-paper underline underline-offset-4">
-              Call {site.phoneDisplay}
-            </a>
+        {/* 1. The invitation and the ways to reach us */}
+        <div className="col-span-full flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+          <div className="lg:flex-1">
+            <p className="text-small font-medium text-sky">Start a project</p>
+            <p className="mt-4 font-display font-wide text-headline font-bold md:text-display">
+              Have a system in mind?
+            </p>
+          </div>
+          <div>
             <a
-              href={site.whatsappHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center text-body text-paper underline underline-offset-4"
+              href={site.emailEnquiryHref}
+              className="inline-block min-h-11 border-b-2 border-orange font-display text-title font-semibold [overflow-wrap:anywhere] transition-colors duration-300 hover:text-sky"
             >
-              WhatsApp
-              <span className="sr-only"> (opens in a new tab)</span>
+              {site.email}
             </a>
+            <div className="mt-4 flex flex-wrap items-center gap-x-6">
+              <a href={site.phoneHref} className={linkClass}>
+                Call {site.phoneDisplay}
+              </a>
+              <a href={site.whatsappHref} target="_blank" rel="noopener noreferrer" className={linkClass}>
+                WhatsApp
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            </div>
           </div>
         </div>
 
         {/* 2. Who we are, and where to go */}
-        <div className="col-span-full md:col-span-6 lg:col-span-5 lg:col-start-1">
-          <Link href="/" aria-label="5iveStack Labs, home" className="inline-block">
-            <Image
-              src="/brand/5iveStack-Labs_horizontal_reverse.svg"
-              alt=""
-              width={680}
-              height={205}
-              className="-ml-4 h-auto w-48 md:w-56"
-            />
-          </Link>
-          <p className="mt-6 max-w-[26rem] text-body text-sky">
-            We build software, websites and systems, and install the equipment they run on.
-            Registered in Malawi.
-          </p>
-          <div className="mt-6">
-            <MalawiClock />
+        <div className="col-span-full grid grid-cols-2 gap-x-6 gap-y-12 lg:grid-cols-[1.6fr_1fr_1fr_1fr]">
+          <div className="col-span-full lg:col-span-1">
+            <Link href="/" aria-label="5iveStack Labs, home" className="inline-block">
+              <Image
+                src="/brand/5iveStack-Labs_horizontal_reverse.svg"
+                alt=""
+                width={680}
+                height={205}
+                className="-ml-4 h-auto w-48"
+              />
+            </Link>
+            <p className="mt-4 max-w-[22rem] text-small text-sky">
+              We build software, websites and systems, and install the equipment they run on.
+              Registered in Malawi.
+            </p>
+            <div className="mt-4">
+              <MalawiClock />
+            </div>
           </div>
+
+          {groups.map((group) => (
+            <nav key={group.title} aria-labelledby={`footer-${group.title}`}>
+              <h2 id={`footer-${group.title}`} className="text-small font-medium text-paper">
+                {group.title}
+              </h2>
+              <ul className="mt-2">
+                {group.links.map((item) => (
+                  <li key={item.href}>
+                    <Link href={item.href} className={linkClass}>
+                      {item.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ))}
+
+          <nav aria-labelledby="footer-contact">
+            <h2 id="footer-contact" className="text-small font-medium text-paper">
+              Get in touch
+            </h2>
+            <ul className="mt-2">
+              {consult && (
+                <li>
+                  <Link href={consult.href} className={linkClass}>
+                    {consult.label}
+                  </Link>
+                </li>
+              )}
+              <li>
+                <a href={site.emailHref} className={linkClass}>
+                  Email us
+                </a>
+              </li>
+              <li>
+                <a href={site.whatsappHref} target="_blank" rel="noopener noreferrer" className={linkClass}>
+                  WhatsApp
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>
+              </li>
+              <li>
+                <a href={site.phoneHref} className={linkClass}>
+                  Call us
+                </a>
+              </li>
+            </ul>
+          </nav>
         </div>
 
-        <nav aria-label="Footer" className="col-span-full md:col-span-6 lg:col-span-5 lg:col-start-8">
-          <h2 className="sr-only">Go to</h2>
-          <ul className="flex flex-col gap-2">
-            {navItems.map((item) => (
-              <li key={item.href}>
-                <Link href={item.href} className="group block py-2">
-                  <span className="inline-block font-display text-title font-semibold">
-                    {item.label}
-                    <span
-                      aria-hidden
-                      className="block h-0.5 w-0 bg-orange transition-[width] duration-300 ease-[var(--ease-out-expo)] group-hover:w-full group-focus-visible:w-full"
-                    />
-                  </span>
-                  <span className="block text-small text-sky">{item.description}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
-
         {/* 3. Small print */}
-        <div className="col-span-full flex flex-wrap items-center gap-x-8 gap-y-3 pb-[calc(1rem+var(--safe-bottom))] pt-8">
+        <div className="col-span-full flex flex-wrap items-center gap-x-8 gap-y-2 pb-[calc(1rem+var(--safe-bottom))]">
           <p className="text-small text-sky">
             &copy; {year} {site.name}. Registered in Malawi.
           </p>
-          <Link href="/privacy" className={smallLink}>
+          <Link href="/privacy" className={linkClass}>
             Privacy Notice
           </Link>
-          <a href="#main" className={`${smallLink} md:ml-auto`}>
+          <a href="#main" className={`${linkClass} md:ml-auto`}>
             Back to top
             <svg aria-hidden viewBox="0 0 16 16" className="ml-2 h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2">
               <path d="M8 13V3M3 7l5-5 5 5" />
