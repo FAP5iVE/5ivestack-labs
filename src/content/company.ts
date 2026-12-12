@@ -44,12 +44,12 @@ export const audiences: readonly Audience[] = [
     example: "SMS Malawi",
   },
   {
-    who: "Businesses",
+    who: "Small businesses",
     problem:
       "Sales, stock and customer records live in notebooks or separate files, so it is hard to see how the business is doing. We build a simple system around how you already work.",
   },
   {
-    who: "Large organisations",
+    who: "Larger organisations",
     problem:
       "Several sites, devices and teams need to work together safely. We connect the network, cameras, equipment and software, and we advise on what to buy.",
   },

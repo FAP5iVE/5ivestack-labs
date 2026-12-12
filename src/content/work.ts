@@ -67,7 +67,7 @@ export const projects: readonly WorkProject[] = [
     slug: "saviour-digital-solutions",
     name: "Saviour Digital Solutions",
     summary:
-      "A mobile-first business website for a digital agency in Blantyre, Malawi. It presents web development, digital marketing and data collection services and tiered pricing packages, with interactive demos for local businesses, WhatsApp click-to-chat and a dynamic quote request form for local entrepreneurs.",
+      "A mobile-first business website for a digital agency in Blantyre, Malawi. It presents web development, digital marketing and data collection services and tiered pricing packages, with interactive small-business demos, WhatsApp click-to-chat and a dynamic quote request form for local entrepreneurs.",
     role: "Developer",
     builtWith: "HTML, CSS and JavaScript",
     liveUrl: "https://saviourdigitalsolutions.netlify.app/",

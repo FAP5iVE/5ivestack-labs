@@ -26,7 +26,7 @@ export const services: readonly Service[] = [
     id: "devices",
     part: "The devices",
     title: "Electronic devices and sensors",
-    what: "We design the compact electronic devices that collect information from the real world, such as a sensor that tracks temperature, power use or movement.",
+    what: "We design the small electronic devices that collect information from the real world, such as a sensor that tracks temperature, power use or movement.",
     benefit: "readings and data you can trust.",
     includes: ["Custom electronic devices and sensors (embedded systems and IoT hardware design)"],
   },
