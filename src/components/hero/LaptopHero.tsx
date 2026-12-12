@@ -127,14 +127,11 @@ export function LaptopHero() {
               hides the foot of the headline and the lid, as it rises, covers the rest. Shown only while
               the 3D laptop runs (CSS, data-laptop). */}
           <div className="hero-teaser">
-            <div className="grid-page w-full">
-              <div data-teaser-box className="col-span-full text-center">
-                <p className="hero-teaser-sub mx-auto max-w-[var(--measure)] font-text text-body text-sky">
-                  {site.heroTeaser.sub}
-                </p>
+            <div className="w-full px-4 md:px-6">
+              <div data-teaser-box className="text-center">
                 <p
                   data-teaser-line
-                  className="hero-teaser-line mt-4 font-display font-wide font-bold text-paper"
+                  className="hero-teaser-line font-display font-wide font-bold text-paper"
                 >
                   {teaserWords.map((word, i) => (
                     <Fragment key={i}>
@@ -147,6 +144,7 @@ export function LaptopHero() {
               </div>
             </div>
           </div>
+
           <button type="button" data-hero-open className="hero-cue font-text text-small">
             <span aria-hidden className="hero-cue-track">
               <span className="hero-cue-fill" />

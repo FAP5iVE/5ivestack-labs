@@ -280,22 +280,21 @@
     opacity: clamp(0, calc(1 - (var(--lid, 0) - 0.2) * 3.5), 1);
   }
   .hero-teaser-line {
-    font-size: var(--text-hero);
-    line-height: var(--text-hero--line-height);
-    letter-spacing: var(--text-hero--letter-spacing);
+    /* Larger than the hero token: the headline is the whole teaser, so it can be big. It spans
+       the full width, which still leaves a margin at 1024 px and up. */
+    font-size: clamp(3.25rem, 1.5rem + 7.4vw, 9rem);
+    line-height: 0.95;
+    letter-spacing: -0.035em;
   }
   /* On short screens the headline steps down a size so the laptop keeps room below it. */
   @media (max-height: 50rem) {
     .hero-teaser-line {
-      font-size: var(--text-display);
-      line-height: var(--text-display--line-height);
-      letter-spacing: var(--text-display--letter-spacing);
+      font-size: min(clamp(2.5rem, 1rem + 5.2vw, 6rem), 9.5vh);
     }
   }
   @media (max-height: 38rem) {
     .hero-teaser-line {
-      font-size: var(--text-headline);
-      line-height: var(--text-headline--line-height);
+      font-size: clamp(2rem, 0.5rem + 4vw, 4rem);
     }
   }
   .hero-word {

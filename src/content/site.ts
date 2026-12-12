@@ -16,12 +16,10 @@ export const site = {
   // Used by the hero button: opens a new email with a subject already filled in.
   emailEnquiryHref:
     "mailto:fivestacklabs@gmail.com?subject=Enquiry%20from%20the%205iveStack%20Labs%20website",
-  // The words over the closed laptop before the visitor scrolls (D-61). The line sets up a
-  // question the opened screen answers; the second line says what the company does for anyone
-  // who never scrolls. Change freely; keep the line short enough for two lines on a phone.
+  // The words behind the closed laptop before the visitor scrolls (D-61, D-75, D-78). The line sets up a
+  // question the opened screen answers. It is the whole teaser: no second line (D-78).
   heroTeaser: {
     line: "There's a business running in here.",
-    sub: "Software, web and systems, and the hardware they run on. Built in Malawi.",
   },
 
   phoneDisplay: "+265 991 974 388",
