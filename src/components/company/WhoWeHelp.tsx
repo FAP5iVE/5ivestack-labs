@@ -3,7 +3,7 @@ import { audiences } from "@/content/company";
 /* Who we help (D-66): three groups, each with one everyday problem. */
 export function WhoWeHelp() {
   return (
-    <section id="who-we-help" aria-labelledby="who-title" className="mt-24 scroll-mt-24 pt-16">
+    <section id="who-we-help" aria-labelledby="who-title" className="mt-8 scroll-mt-24 pt-8 md:mt-12 md:pt-12">
       <div className="grid-page gap-y-12">
         <div className="col-span-full lg:col-span-5">
           <p className="text-small font-medium text-cobalt">Who we help</p>

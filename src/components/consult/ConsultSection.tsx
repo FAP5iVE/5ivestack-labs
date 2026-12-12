@@ -13,7 +13,7 @@ export function ConsultSection() {
     <section
       id="consult"
       aria-labelledby="consult-title"
-      className="mt-24 border-t border-rule pt-16"
+      className="mt-8 border-t border-rule pt-8 md:mt-12 md:pt-12"
     >
       <div className="grid-page gap-y-8">
         <div className="col-span-full lg:col-span-4">

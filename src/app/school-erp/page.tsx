@@ -77,7 +77,7 @@ export default function SchoolErpPage() {
         </div>
       </section>
 
-      <section aria-labelledby="erp-covers" className="mt-24">
+      <section aria-labelledby="erp-covers" className="mt-12 md:mt-16">
         <div className="grid-page gap-y-12">
           <div className="col-span-full lg:col-span-5">
             <h2
@@ -98,7 +98,7 @@ export default function SchoolErpPage() {
         </div>
       </section>
 
-      <section aria-labelledby="erp-roles" className="mt-24">
+      <section aria-labelledby="erp-roles" className="mt-12 md:mt-16">
         <div className="grid-page gap-y-8">
           <div className="col-span-full lg:col-span-5">
             <h2
@@ -123,7 +123,7 @@ export default function SchoolErpPage() {
         </div>
       </section>
 
-      <section aria-labelledby="erp-pay" className="mt-24">
+      <section aria-labelledby="erp-pay" className="mt-12 md:mt-16">
         <div className="grid-page gap-y-12">
           <div className="col-span-full lg:col-span-5">
             <h2
@@ -148,7 +148,7 @@ export default function SchoolErpPage() {
         </div>
       </section>
 
-      <section aria-labelledby="erp-see" className="mt-24">
+      <section aria-labelledby="erp-see" className="mt-12 md:mt-16">
         <div className="grid-page gap-y-8">
           <div className="col-span-full lg:col-span-8">
             <h2
@@ -167,7 +167,7 @@ export default function SchoolErpPage() {
         </div>
       </section>
 
-      <section aria-label="Next step" className="mt-24 pb-8">
+      <section aria-label="Next step" className="mt-12 pb-8 md:mt-16">
         <div className="grid-page">
           <div className="col-span-full flex flex-wrap gap-x-8 gap-y-2">
             <Link

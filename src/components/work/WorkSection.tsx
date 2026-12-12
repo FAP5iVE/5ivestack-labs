@@ -9,7 +9,7 @@ import { ProjectViewer } from "./ProjectViewer";
 */
 export function WorkSection() {
   return (
-    <section id="work" aria-labelledby="work-title" className="mt-24 scroll-mt-24 pt-16">
+    <section id="work" aria-labelledby="work-title" className="mt-8 scroll-mt-24 pt-8 md:mt-12 md:pt-12">
       <div className="grid-page gap-y-16">
         <div className="col-span-full lg:col-span-8">
           <p className="text-small font-medium text-cobalt">Our work</p>

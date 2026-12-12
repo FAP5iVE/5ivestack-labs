@@ -12,7 +12,7 @@ export function ServicesSection() {
     <section
       id="services"
       aria-labelledby="services-title"
-      className="mt-24 scroll-mt-24 pt-16"
+      className="mt-8 scroll-mt-24 pt-8 md:mt-12 md:pt-12"
     >
       <div className="grid-page gap-y-12">
         <div className="col-span-full lg:col-span-5">

@@ -29,7 +29,7 @@ export default function TeamPage() {
         </div>
       </section>
 
-      <section aria-label="The managing team" className="mt-24">
+      <section aria-label="The managing team" className="mt-12 md:mt-16">
         <ul className="grid-page gap-y-16">
           {about.people.map((p) => (
             <li
@@ -58,7 +58,7 @@ export default function TeamPage() {
         </ul>
       </section>
 
-      <section aria-label="More about us" className="mt-24 pb-8">
+      <section aria-label="More about us" className="mt-12 pb-8 md:mt-16">
         <div className="grid-page gap-y-2">
           <div className="col-span-full flex flex-wrap gap-x-8 gap-y-2">
             <Link

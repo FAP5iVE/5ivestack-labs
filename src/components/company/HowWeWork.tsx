@@ -3,7 +3,7 @@ import { process } from "@/content/company";
 /* How we work (D-66): four plain steps. An ordered list, no scripting, reads the same everywhere. */
 export function HowWeWork() {
   return (
-    <section id="how-we-work" aria-labelledby="how-title" className="mt-24 scroll-mt-24 pt-16">
+    <section id="how-we-work" aria-labelledby="how-title" className="mt-8 scroll-mt-24 pt-8 md:mt-12 md:pt-12">
       <div className="grid-page gap-y-12">
         <div className="col-span-full lg:col-span-5">
           <p className="text-small font-medium text-cobalt">How we work</p>

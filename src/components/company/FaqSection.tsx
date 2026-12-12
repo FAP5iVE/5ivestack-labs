@@ -8,7 +8,7 @@ export function FaqSection() {
   if (!ready.faq) return null;
   const items = faq.filter((f) => f.answer);
   return (
-    <section id="faq" aria-labelledby="faq-title" className="mt-24 scroll-mt-24 pt-16">
+    <section id="faq" aria-labelledby="faq-title" className="mt-8 scroll-mt-24 pt-8 md:mt-12 md:pt-12">
       <div className="grid-page gap-y-12">
         <div className="col-span-full lg:col-span-5">
           <p className="text-small font-medium text-cobalt">Questions</p>

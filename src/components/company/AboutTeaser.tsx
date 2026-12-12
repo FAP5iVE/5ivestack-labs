@@ -6,7 +6,7 @@ import Link from "next/link";
 */
 export function AboutTeaser() {
   return (
-    <section id="about" aria-labelledby="about-title" className="mt-24 scroll-mt-24 pt-16">
+    <section id="about" aria-labelledby="about-title" className="mt-8 scroll-mt-24 pt-8 md:mt-12 md:pt-12">
       <div className="grid-page gap-y-12">
         <div className="col-span-full lg:col-span-7">
           <p className="text-small font-medium text-cobalt">About us</p>

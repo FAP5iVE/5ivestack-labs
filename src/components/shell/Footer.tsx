@@ -28,7 +28,7 @@ export function Footer() {
   const year = new Date().getFullYear();
   const consult = byLabel(["Consult"])[0];
   return (
-    <footer data-viewport className="mt-24 bg-ink text-paper">
+    <footer data-viewport className="mt-12 bg-ink text-paper md:mt-16">
       <div className="grid-page gap-y-16 pb-12 pt-16 md:pt-24">
         {/* 1. The invitation and the ways to reach us */}
         <div className="col-span-full flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">

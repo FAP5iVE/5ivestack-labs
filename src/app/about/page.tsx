@@ -37,7 +37,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section aria-label="Vision and mission" className="mt-24">
+      <section aria-label="Vision and mission" className="mt-12 md:mt-16">
         <div className="grid-page gap-y-12">
           <div className="col-span-full md:col-span-6 lg:col-span-5">
             <h2 className="font-display text-title font-semibold">Our vision</h2>
@@ -50,7 +50,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section aria-labelledby="team-title" className="mt-24">
+      <section aria-labelledby="team-title" className="mt-12 md:mt-16">
         <div className="grid-page gap-y-6">
           <div className="col-span-full lg:col-span-5">
             <h2 id="team-title" className="font-display text-title font-semibold">
@@ -67,7 +67,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section id="careers" aria-labelledby="careers-title" className="mt-24 scroll-mt-24 pb-8 pt-16">
+      <section id="careers" aria-labelledby="careers-title" className="mt-12 scroll-mt-24 pb-8 md:mt-16">
         <div className="grid-page gap-y-8">
           <div className="col-span-full lg:col-span-5">
             <p className="text-small font-medium text-cobalt">Careers</p>
