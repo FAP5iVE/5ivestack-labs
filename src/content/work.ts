@@ -16,6 +16,8 @@ export type WorkImage = {
 export type WorkProject = {
   slug: string;
   name: string;
+  /** What kind of showing this is, in the visitor's words (for example a live demonstration). */
+  kind: string;
   summary: string;
   liveUrl: string;
   images: readonly WorkImage[];
@@ -25,8 +27,9 @@ export const projects: readonly WorkProject[] = [
   {
     slug: "sms-malawi",
     name: "Chikangawa Hills Academy",
+    kind: "Live demonstration",
     summary:
-      "5iveStack School ERP, set up as the school's own: its name, colours and website, built around its needs and size. Administrators, teachers, finance officers and students each work from their own dashboard, covering administration, academics, fees, communication, student services and online admissions.",
+      "5iveStack School ERP, set up as the school's own: its name, colours and website, built around its needs and size. It runs admissions, students and parents, classes and exams, fees and finance, staff, the library and the school's public website, with a separate sign-in for each kind of user.",
     liveUrl: "https://sms-malawi.vercel.app",
     images: [
       {
@@ -62,8 +65,9 @@ export const projects: readonly WorkProject[] = [
   {
     slug: "saviour-digital-solutions",
     name: "Saviour Digital Solutions",
+    kind: "Live website",
     summary:
-      "A mobile-first business website for a digital agency in Blantyre, Malawi. It presents web development, digital marketing and data collection services and tiered pricing packages, with interactive small-business demos, WhatsApp click-to-chat and a dynamic quote request form for local entrepreneurs.",
+      "A phone-first website for a Blantyre agency that helps small businesses get found online. It presents website design, online shops, Google and WhatsApp Business setup, digital marketing and data collection, with care packages and a free quote request, and lets customers message the agency on WhatsApp.",
     liveUrl: "https://saviourdigitalsolutions.netlify.app/",
     images: [
       {

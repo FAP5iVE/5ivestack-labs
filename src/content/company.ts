@@ -86,6 +86,11 @@ export const faq: readonly FaqItem[] = [
     answer:
       "Yes. We stay with the work after delivery: training your team, fixing problems and making changes as your needs grow.",
   },
+  {
+    question: "Do we pay a monthly fee for the School ERP?",
+    answer:
+      "No. You buy the School ERP once and can pay in instalments that fit when your school collects fees. Support and new versions are optional and charged at a rate we agree with you.",
+  },
   // Waiting for the owner's answers. Not shown until an answer is added.
   { question: "Do you work outside Malawi?" },
   { question: "Who owns the code and the system when it is finished?" },
@@ -149,7 +154,7 @@ export const products: readonly Product[] = [
   {
     name: "5iveStack School ERP",
     summary:
-      "One system for the whole school: admissions, academics, fees, communication and student services. It is set up as your school's own, with your name, colours and website, and built around your needs and size. Administrators, teachers, finance officers and students each work from their own dashboard.",
+      "One system for the whole school: admissions, classes and exams, fees and finance, staff, the library and your school website. It is set up as your school's own, with your name, colours and website. You buy it once and pay in instalments, with no monthly subscription.",
     href: "/school-erp",
     linkLabel: "See what it includes",
   },

@@ -29,7 +29,11 @@ export function WorkSection() {
           >
             <div className="lg:col-span-4">
               <div className="lg:sticky lg:top-[calc(var(--header-h)+var(--safe-top)+2rem)]">
-                <h3 id={`work-${project.slug}`} className="font-display text-title font-semibold">
+                <p className="text-small font-medium text-cobalt">{project.kind}</p>
+                <h3
+                  id={`work-${project.slug}`}
+                  className="mt-2 font-display text-title font-semibold"
+                >
                   {project.name}
                 </h3>
                 <p className="mt-4 max-w-[var(--measure)] text-body text-ink-muted">

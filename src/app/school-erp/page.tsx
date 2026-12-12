@@ -15,20 +15,37 @@ export const metadata: Metadata = {
 };
 
 const covers = [
-  { name: "Administration", text: "Run the school's records and day-to-day management in one place." },
-  { name: "Academics", text: "Manage classes, teaching and results." },
-  { name: "Fees and finance", text: "Keep fees, payments and school finances in order." },
-  { name: "Communication", text: "Keep staff, students and families informed." },
-  { name: "Student services", text: "Look after the student's experience from enrolment onward." },
-  { name: "Online admissions", text: "Let families apply to the school online." },
+  { name: "Admissions", text: "Families apply online, and the school reviews applications and places students." },
+  { name: "Students and parents", text: "Student records, with a separate sign-in for parents and guardians." },
+  { name: "Classes and timetable", text: "Classes, subjects, the timetable and daily attendance." },
+  { name: "Exams and results", text: "Marks, term results, teacher comments and MANEB records." },
+  { name: "Fees and finance", text: "Fee structures, invoices, payments, instalment plans for families, scholarships, budgets and payroll." },
+  { name: "Staff", text: "Staff records, leave and performance reviews." },
+  { name: "Library, assets and stores", text: "Books and borrowing, school property, purchasing and stock." },
+  { name: "School website and news", text: "The school's own public website, with news, notices, events and a photo gallery." },
 ] as const;
 
-const roles = ["Administrators", "Teachers", "Finance officers", "Students"] as const;
+const roles = [
+  "Administrators",
+  "Teachers",
+  "Finance officers",
+  "Exam officers",
+  "Librarians",
+  "Parents and guardians",
+  "Students",
+] as const;
+
+const payment = [
+  { name: "Buy it once", text: "No monthly subscription to keep paying." },
+  { name: "Pay in instalments", text: "We agree a payment plan that fits when your school collects fees." },
+  { name: "Support at an agreed rate", text: "Help, fixes and changes after delivery, at a rate we agree with you." },
+  { name: "Upgrade when you choose", text: "New versions are optional, at a charge we agree before you decide." },
+] as const;
 
 /*
-  Product page (D-72). Only facts the owner has stated: what the system covers, who uses it, that
-  each school gets it set up as its own, and the live example. Pricing, hosting and security are
-  not stated anywhere yet, so they are left out rather than guessed (see HANDOFF).
+  Product page (D-72). What it covers and who signs in come from the system's own code and screens; payment terms are
+  the owner's (buy once, instalments, agreed support and upgrade rates). No price figures, hosting
+  or security claims appear because none have been supplied (see HANDOFF).
 */
 export default function SchoolErpPage() {
   if (!product || !example) return null;
@@ -88,12 +105,12 @@ export default function SchoolErpPage() {
               id="erp-roles"
               className="font-display font-wide text-headline font-semibold lg:text-display"
             >
-              Each person gets their own screen.
+              Everyone signs in to their own screen.
             </h2>
           </div>
           <div className="col-span-full lg:col-span-7">
             <p className="max-w-[var(--measure)] text-lead text-ink-muted">
-              People sign in and see what their job needs, nothing more.
+              People see what their job needs, and nothing more.
             </p>
             <ul className="mt-6 grid gap-y-2 text-title font-semibold sm:grid-cols-2">
               {roles.map((r) => (
@@ -103,6 +120,31 @@ export default function SchoolErpPage() {
               ))}
             </ul>
           </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="erp-pay" className="mt-24">
+        <div className="grid-page gap-y-12">
+          <div className="col-span-full lg:col-span-5">
+            <h2
+              id="erp-pay"
+              className="font-display font-wide text-headline font-semibold lg:text-display"
+            >
+              Pay once, in instalments that fit your school.
+            </h2>
+            <p className="mt-6 max-w-[var(--measure)] text-lead text-ink-muted">
+              Many schools cannot carry a monthly bill, so we sell the School ERP as a purchase, not
+              a subscription.
+            </p>
+          </div>
+          <ul className="col-span-full grid gap-y-8 sm:grid-cols-2 sm:gap-x-8 lg:col-span-7">
+            {payment.map((c) => (
+              <li key={c.name}>
+                <h3 className="font-display text-title font-semibold">{c.name}</h3>
+                <p className="mt-2 text-body text-ink-muted">{c.text}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -116,7 +158,7 @@ export default function SchoolErpPage() {
               See it set up for a school.
             </h2>
             <p className="mt-4 max-w-[var(--measure)] text-body text-ink-muted">
-              Here is the School ERP as set up for {example.name}: its website, sign-in and admissions form.
+              Here is a live demonstration of the School ERP, set up for {example.name}: its website, sign-in and admissions form.
             </p>
           </div>
           <div className="col-span-full">
