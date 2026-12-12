@@ -93,9 +93,9 @@ export function LaptopHero() {
                       id="hero-title"
                       className="font-display font-wide text-display font-bold"
                     >
-                      We build what moves business forward
+                      Building technology that works for Malawian business
                     </h1>
-                    <p className="mt-6 max-w-[var(--measure)] text-lead">software, systems, technology solutions engineered for real-world impact</p>
+                    <p className="mt-6 max-w-[var(--measure)] text-lead">We build the system, install the equipment and stay to support it, so you deal with one team, not five.</p>
                     <div className="mt-8 flex flex-wrap items-center gap-6">
                       <a
                         href="#consult"
