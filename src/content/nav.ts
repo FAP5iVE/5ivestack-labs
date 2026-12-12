@@ -15,7 +15,8 @@ export type NavItem = {
 const all: (NavItem & { show: boolean })[] = [
   { label: "Services", href: "/#services", description: "What we build and install", show: true },
   { label: "Work", href: "/#work", description: "Systems we have built", show: true },
-  { label: "About", href: "/about", description: "Our story and the team", show: true },
+  { label: "About", href: "/about", description: "Our story, vision and mission", show: true },
+  { label: "Team", href: "/team", description: "The people behind the work", show: true },
   { label: "Questions", href: "/#faq", description: "Cost, time and support", show: ready.faq },
   { label: "Consult", href: "/#consult", description: "Ask for advice or a quote", show: true },
 ];

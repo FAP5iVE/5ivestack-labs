@@ -47,11 +47,11 @@ export default function Home() {
       <LaptopHero />
 
       <ServicesSection />
-      <HowWeWork />
       <WhoWeHelp />
       <ProductsSection />
       <WorkSection />
       <ProofSection />
+      <HowWeWork />
       <AboutTeaser />
       <FaqSection />
       <ConsultSection />

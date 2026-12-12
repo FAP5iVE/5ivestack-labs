@@ -91,7 +91,13 @@ export const faq: readonly FaqItem[] = [
   { question: "Who owns the code and the system when it is finished?" },
 ];
 
-export type Person = { name: string; role: string; about: string };
+export type Photo = { src: string; width: number; height: number; alt: string };
+
+/**
+ * `photo` is optional: add a portrait (WebP, about 4 by 5) under public/team/ and give its size and
+ * a description for screen readers. Without one, the person is shown as text only.
+ */
+export type Person = { name: string; role: string; about: string; photo?: Photo };
 
 /** About and team (D-67). Shown on /about, with the names also on the home page. */
 export const about = {

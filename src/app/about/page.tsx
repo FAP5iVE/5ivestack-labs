@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { about } from "@/content/company";
 import { site } from "@/content/site";
 
@@ -11,7 +12,7 @@ export const metadata: Metadata = {
 
 /*
   About page (D-67): the story, vision and mission, the managing team, and one invitation.
-  Plain text on paper, separated by space and size only. Names and roles are the owner's own words.
+  The story, vision and mission, a pointer to the team page (D-71), and careers.
 */
 export default function AboutPage() {
   return (
@@ -49,27 +50,20 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section id="team" aria-labelledby="team-title" className="mt-24 scroll-mt-24">
-        <div className="grid-page gap-y-12">
+      <section aria-labelledby="team-title" className="mt-24">
+        <div className="grid-page gap-y-6">
           <div className="col-span-full lg:col-span-5">
-            <p className="text-small font-medium text-cobalt">Meet the team</p>
-            <h2
-              id="team-title"
-              className="mt-4 font-display font-wide text-headline font-semibold lg:text-display"
-            >
-              The minds behind the solutions.
+            <h2 id="team-title" className="font-display text-title font-semibold">
+              The people behind the work
             </h2>
-            <p className="mt-6 max-w-[var(--measure)] text-lead text-ink-muted">{about.teamLead}</p>
+            <p className="mt-3 max-w-[var(--measure)] text-body text-ink-muted">{about.teamLead}</p>
+            <Link
+              href="/team"
+              className="mt-4 inline-flex min-h-11 items-center border-b-2 border-orange text-body font-medium"
+            >
+              Meet the team
+            </Link>
           </div>
-          <ul className="col-span-full grid gap-y-12 lg:col-span-7">
-            {about.people.map((p) => (
-              <li key={p.name}>
-                <h3 className="font-display text-title font-semibold">{p.name}</h3>
-                <p className="mt-1 text-body font-medium text-cobalt">{p.role}</p>
-                <p className="mt-3 max-w-[var(--measure)] text-body text-ink-muted">{p.about}</p>
-              </li>
-            ))}
-          </ul>
         </div>
       </section>
 
