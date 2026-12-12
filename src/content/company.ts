@@ -127,7 +127,7 @@ export const about = {
   ] as readonly Person[],
   careers: {
     title: "Build technology that matters with us.",
-    text: "We are a team of engineers in Blantyre. If you build software, web or mobile products, or work with electronics and networks, we would like to hear from you.",
+    text: "We are a team of developers and technologists in Blantyre. If you build software, web or mobile products, or work with electronics and networks, we would like to hear from you.",
     howTo: "Send your CV and a few lines about something you have built.",
     noRoles: "No roles are listed at the moment, but we welcome applications.",
     action: "Send your CV",

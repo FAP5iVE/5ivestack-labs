@@ -16,7 +16,7 @@ export function AboutTeaser() {
             id="about-title"
             className="mt-4 font-display font-wide text-headline font-semibold lg:text-display"
           >
-            Engineers you can talk to.
+            A team you can talk to.
           </h2>
           <p className="mt-6 max-w-[var(--measure)] text-lead text-ink-muted">
             We are based in Blantyre, and we take each project from first idea through design,
