@@ -150,8 +150,8 @@ export const products: readonly Product[] = [
     name: "5iveStack School ERP",
     summary:
       "One system for the whole school: admissions, academics, fees, communication and student services. It is set up as your school's own, with your name, colours and website, and built around your needs and size. Administrators, teachers, finance officers and students each work from their own dashboard.",
-    href: "#work",
-    linkLabel: "See it at Chikangawa Hills Academy",
+    href: "/school-erp",
+    linkLabel: "See what it includes",
   },
 ];
 

@@ -4,7 +4,7 @@
   Rendering tier (plan section 5, decisions D-18, changed by D-67).
   The visitor never has to choose: the page picks the lightest experience that still looks right.
     Tier 0: the plain hero (photo, headline and buttons), no WebGL, no smooth scroll. Used for
-            reduced motion, Save-Data, a slow connection (2G or 3G), a low-memory device, no
+            reduced motion, Save-Data, a very slow connection (2G only; 3G keeps the 3D hero), a very low-memory device (1 GB or less), no
             WebGL, WebGL context lost, or after repeated step-downs. If the connection gets
             slow while the page is open, the page drops to Tier 0 on its own.
     Tier 1: phones and mid-range devices (light WebGL, built in M2).
@@ -72,10 +72,10 @@ function compute(): TierState {
   const reducedMotion = window.matchMedia(QUERIES[0]).matches;
   const connection = getConnection();
   const saveData = connection?.saveData === true;
-  const slowConnection = ["slow-2g", "2g", "3g"].includes(connection?.effectiveType ?? "");
+  const slowConnection = ["slow-2g", "2g"].includes(connection?.effectiveType ?? "");
   // deviceMemory (Chrome and Android only) is in GB and rounded down to a power of two.
   const memory = (navigator as Navigator & { deviceMemory?: number }).deviceMemory;
-  const lowMemory = memory !== undefined && memory <= 2;
+  const lowMemory = memory !== undefined && memory <= 1;
   const webgl = detectWebgl();
   const finePointer = window.matchMedia(QUERIES[1]).matches;
   const wide = window.matchMedia(QUERIES[2]).matches;

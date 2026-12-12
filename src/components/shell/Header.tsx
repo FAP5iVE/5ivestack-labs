@@ -6,8 +6,7 @@ import { SiteMenu } from "./SiteMenu";
 /*
   Sticky header. Height is 4rem plus the top safe-area inset (--header-h in
   globals.css). Links show from lg upward; below that, the Menu button opens
-  the Menu, a full-screen sheet. The orange bar is the page
-  progress indicator, driven by --page-progress (see ScrollEngine).
+  the Menu, a full-screen sheet. (The orange page-progress bar of D-19 was removed in D-72.)
 */
 export function Header() {
   return (
@@ -43,11 +42,6 @@ export function Header() {
           </div>
         </div>
       </div>
-      <span
-        aria-hidden
-        className="absolute inset-x-0 -bottom-px h-0.5 origin-left bg-orange"
-        style={{ transform: "scaleX(var(--page-progress, 0))" }}
-      />
     </header>
   );
 }

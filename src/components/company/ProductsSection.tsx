@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { products, ready } from "@/content/company";
 
 /* Products (D-66): only things sold as products. Renders nothing until there are entries. */
@@ -21,12 +22,12 @@ export function ProductsSection() {
               <h3 className="font-display text-title font-semibold">{p.name}</h3>
               <p className="mt-2 max-w-[var(--measure)] text-body text-ink-muted">{p.summary}</p>
               {p.href ? (
-                <a
+                <Link
                   href={p.href}
                   className="mt-3 inline-flex min-h-11 items-center border-b-2 border-orange text-body font-medium"
                 >
                   {p.linkLabel ?? `Learn more about ${p.name}`}
-                </a>
+                </Link>
               ) : null}
             </li>
           ))}

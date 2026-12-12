@@ -8,7 +8,7 @@ import { reportWebglLost, useTierState } from "@/lib/tier";
 /*
   Home hero (decision D-60). A closed laptop opens as the visitor scrolls, the camera flies into
   its screen, and the screen is the hero: a photo, a flat ink veil and the headline.
-  - The server HTML, Tier 0 (reduced motion, Save-Data, slow connection, low memory, no WebGL, context lost) and
+  - The server HTML, Tier 0 (reduced motion, Save-Data, 2G connection, very low memory, no WebGL, context lost) and
     the moment before the 3D code loads all show the same thing: the screen content as a plain
     full-width hero. Nothing here depends on JavaScript to be readable.
   - On Tier 1 and 2 the 3D rig (laptopRig.ts) is loaded after hydration. It turns this section

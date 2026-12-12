@@ -5,11 +5,8 @@ import { registerLenis } from "@/lib/scroll";
 import { useTierState } from "@/lib/tier";
 
 /*
-  Scroll lifecycle (decisions D-17, D-19). Renders nothing.
-  - Always: writes page progress (0 to 1) into the CSS variable --page-progress.
-    No React state, so scrolling never re-renders anything.
-      Tier 0: a plain passive scroll listener (no GSAP is downloaded).
-      Tier 1+: GSAP ScrollTrigger.
+  Scroll lifecycle (decision D-17; the page-progress bar was removed in D-72). Renders nothing.
+  - Tier 1+: registers GSAP ScrollTrigger. Tier 0 downloads no GSAP.
   - Only on fine-pointer devices at Tier 1+: Lenis smooths wheel scrolling and
     is driven by the GSAP ticker so ScrollTrigger and (later) WebGL share one
     clock. Touch scrolling is always native.
@@ -20,35 +17,10 @@ export function ScrollEngine() {
   const { tier, finePointer } = useTierState();
   const smooth = tier >= 1 && finePointer;
 
-  // Tier 0 progress: native listener.
-  useEffect(() => {
-    if (tier !== 0) return;
-    const root = document.documentElement;
-    let frame = 0;
-    const update = () => {
-      frame = 0;
-      const max = root.scrollHeight - root.clientHeight;
-      const progress = max > 0 ? Math.min(1, window.scrollY / max) : 0;
-      root.style.setProperty("--page-progress", progress.toFixed(4));
-    };
-    const schedule = () => {
-      if (!frame) frame = window.requestAnimationFrame(update);
-    };
-    update();
-    window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("resize", schedule);
-    return () => {
-      window.removeEventListener("scroll", schedule);
-      window.removeEventListener("resize", schedule);
-      if (frame) window.cancelAnimationFrame(frame);
-    };
-  }, [tier]);
-
-  // Tier 1+ progress: ScrollTrigger.
+  // Tier 1+: register ScrollTrigger once and set how it treats phone address bars.
   useEffect(() => {
     if (tier === 0) return;
     let cancelled = false;
-    let teardown = () => {};
     void (async () => {
       const [{ gsap }, { ScrollTrigger }] = await Promise.all([
         import("gsap"),
@@ -58,19 +30,9 @@ export function ScrollEngine() {
       gsap.registerPlugin(ScrollTrigger);
       // Phone address bars resize the viewport while scrolling; do not refresh on that.
       ScrollTrigger.config({ ignoreMobileResize: true });
-      const root = document.documentElement;
-      const trigger = ScrollTrigger.create({
-        start: 0,
-        end: "max",
-        onUpdate: (self) => {
-          root.style.setProperty("--page-progress", self.progress.toFixed(4));
-        },
-      });
-      teardown = () => trigger.kill();
     })();
     return () => {
       cancelled = true;
-      teardown();
     };
   }, [tier]);
 
