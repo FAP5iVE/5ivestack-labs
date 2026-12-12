@@ -123,11 +123,19 @@ export function LaptopHero() {
           >
             Skip the intro
           </a>
-          {/* Idle invitation (D-61): only shown while the 3D laptop is closed (CSS, data-laptop). */}
+          {/* Idle invitation (D-61, D-75): this layer sits under the WebGL canvas, so the closed laptop
+              hides the foot of the headline and the lid, as it rises, covers the rest. Shown only while
+              the 3D laptop runs (CSS, data-laptop). */}
           <div className="hero-teaser">
             <div className="grid-page w-full">
-              <div data-teaser-box className="col-span-full md:col-span-7 lg:col-span-8">
-                <p className="hero-teaser-line font-display font-wide font-bold text-paper">
+              <div data-teaser-box className="col-span-full text-center">
+                <p className="hero-teaser-sub mx-auto max-w-[var(--measure)] font-text text-body text-sky">
+                  {site.heroTeaser.sub}
+                </p>
+                <p
+                  data-teaser-line
+                  className="hero-teaser-line mt-4 font-display font-wide font-bold text-paper"
+                >
                   {teaserWords.map((word, i) => (
                     <Fragment key={i}>
                       <span className="hero-word">
@@ -135,9 +143,6 @@ export function LaptopHero() {
                       </span>{" "}
                     </Fragment>
                   ))}
-                </p>
-                <p className="hero-teaser-sub mt-4 max-w-[var(--measure)] font-text text-body text-sky">
-                  {site.heroTeaser.sub}
                 </p>
               </div>
             </div>

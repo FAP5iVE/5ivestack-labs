@@ -460,7 +460,12 @@ export function mountLaptop(opts: LaptopRigOptions): LaptopRig | null {
       }
       return y;
     };
-    const bandTop = teaserBox ? topIn(teaserBox) + teaserBox.offsetHeight + 24 : 24;
+    // The headline is under the canvas on purpose: the laptop is framed to overlap its foot, so
+    // the shut lid hides part of the words (D-75).
+    // About 40% of one line of type, whatever the size or number of lines.
+    const overlap = teaserLine ? parseFloat(getComputedStyle(teaserLine).fontSize) * 0.4 : 0;
+    // Height, not position: the teaser is placed from the laptop (--idle-top), so its offset would feed back.
+    const bandTop = teaserBox ? 24 + teaserBox.offsetHeight - overlap : 24;
     const bandBottom = openButton ? topIn(openButton) - 8 : H - 64;
     const room = (bandBottom - bandTop) * 0.94;
     let pull = IDLE_PULL_MIN;
@@ -477,6 +482,10 @@ export function mountLaptop(opts: LaptopRigOptions): LaptopRig | null {
     const pxPerM = (b.top + b.bottom - a.top - a.bottom) / 2; // image shift for a lift of m
     const want = (bandTop + bandBottom) / 2 - (a.top + a.bottom) / 2;
     idleDrop = pxPerM > 0.5 ? (want / pxPerM) * m : 0;
+    // Tell the CSS where the shut laptop's top edge is, so the headline under the canvas can tuck
+    // its foot behind the lid on any screen shape (D-75).
+    root.style.setProperty("--idle-top", `${idleOutline().top.toFixed(1)}px`);
+    root.style.setProperty("--teaser-overlap", `${overlap.toFixed(1)}px`);
   };
 
   // ---------------------------------------------------------------- per-frame state
@@ -509,6 +518,7 @@ export function mountLaptop(opts: LaptopRigOptions): LaptopRig | null {
   const openButton = root.querySelector<HTMLButtonElement>("[data-hero-open]");
   const cueLabel = root.querySelector<HTMLElement>("[data-cue-label]");
   const teaserBox = root.querySelector<HTMLElement>("[data-teaser-box]");
+  const teaserLine = root.querySelector<HTMLElement>("[data-teaser-line]");
 
   const pose = (p: number): number => {
     const open = ease(seg(p, LID_START, LID_END));
@@ -852,6 +862,8 @@ export function mountLaptop(opts: LaptopRigOptions): LaptopRig | null {
       "--flat-y",
       "--hero-p",
       "--lid",
+      "--idle-top",
+      "--teaser-overlap",
     ]) {
       root.style.removeProperty(name);
     }
