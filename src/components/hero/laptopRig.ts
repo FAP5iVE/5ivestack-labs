@@ -462,8 +462,10 @@ export function mountLaptop(opts: LaptopRigOptions): LaptopRig | null {
     };
     // The headline is under the canvas on purpose: the laptop is framed to overlap its foot, so
     // the shut lid hides part of the words (D-75).
-    // About 40% of one line of type, whatever the size or number of lines.
-    const overlap = teaserLine ? parseFloat(getComputedStyle(teaserLine).fontSize) * 0.4 : 0;
+    // A share of one line of type, whatever the size or number of lines. Phones tuck less: the
+    // laptop is narrow and the last word has to stay readable.
+    const tuck = W < 640 ? 0.1 : 0.4;
+    const overlap = teaserLine ? parseFloat(getComputedStyle(teaserLine).fontSize) * tuck : 0;
     // Height, not position: the teaser is placed from the laptop (--idle-top), so its offset would feed back.
     const bandTop = teaserBox ? 24 + teaserBox.offsetHeight - overlap : 24;
     const bandBottom = openButton ? topIn(openButton) - 8 : H - 64;
