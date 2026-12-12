@@ -35,13 +35,13 @@ export const process: readonly ProcessStep[] = [
 
 export type Audience = { who: string; problem: string; example?: string };
 
-/** Who we help. `example` should be a real project, so only SMS Malawi is named for now. */
+/** Who we help. `example` should be a real project, so only Chikangawa Hills Academy is named for now. */
 export const audiences: readonly Audience[] = [
   {
     who: "Schools",
     problem:
-      "Admissions, fees, results and messages to parents are scattered across paper and spreadsheets. We put them in one system that teachers, finance staff and students each use from their own screen.",
-    example: "SMS Malawi",
+      "Admissions, fees, results and messages to parents are scattered across paper and spreadsheets. We put them in one system that teachers, finance staff and students each use from their own screen. It carries your school's name, colours and website, and is set up to fit your needs and size.",
+    example: "Chikangawa Hills Academy",
   },
   {
     who: "Small businesses",

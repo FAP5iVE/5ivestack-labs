@@ -387,3 +387,7 @@ Source of the original plan: https://claude.ai/artifact/NDUbsn3XwpXhLgS4CvWpre (
 **Careers:** A Careers section sits at the end of the About page (not on the home page, to avoid another prompt there). No roles are invented: with none listed it says so and invites applications by email; add entries to `about.careers.roles` in `src/content/company.ts` and they appear.
 **How we work:** stays as four text steps. Screenshots show what was built (Work), not how we work, and the reference site has no process section at all.
 
+## D-69 The school system is shown by its client, without role or stack (12 Dec 2026)
+**Decision:** The owner moved on from the name "SMS Malawi". The system is a school ERP that is set up as each school's own (its name, colours, website, needs and size), not a subscription to a shared product. The Work entry is now titled by the client, Chikangawa Hills Academy, and describes it that way; the Schools line in Who we help says the same. "Our role" and "Built with" were removed from every project: a business buyer does not need them, "Developer" did not say who, and the stack is a technical detail that belongs in a proposal. The fields were deleted from `src/content/work.ts` and the Work section.
+**Open:** a product name for the school system (the Products section stays hidden until one is chosen), and a web address for the live school site that does not carry the old name (the browser frame still shows `sms-malawi.vercel.app`).
+

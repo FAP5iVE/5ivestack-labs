@@ -17,9 +17,6 @@ export type WorkProject = {
   slug: string;
   name: string;
   summary: string;
-  role: string;
-  /** Technology, only when the owner has said what it was. */
-  builtWith?: string;
   liveUrl: string;
   images: readonly WorkImage[];
 };
@@ -27,10 +24,9 @@ export type WorkProject = {
 export const projects: readonly WorkProject[] = [
   {
     slug: "sms-malawi",
-    name: "SMS Malawi",
+    name: "Chikangawa Hills Academy",
     summary:
-      "A web-based school management system that digitises school administration, academic operations, financial management, communication and student services. Administrators, teachers, finance officers and students work from role-based dashboards and workflows.",
-    role: "Developer",
+      "A complete school management system, set up as the school's own: its name, colours and website, built around its needs and size. Administrators, teachers, finance officers and students each work from their own dashboard, covering administration, academics, fees, communication, student services and online admissions.",
     liveUrl: "https://sms-malawi.vercel.app",
     images: [
       {
@@ -45,7 +41,7 @@ export const projects: readonly WorkProject[] = [
         src: "/work/sms-malawi/portal-sign-in-dark.webp",
         width: 1400,
         height: 712,
-        alt: "SMS Malawi portal sign-in page in dark mode, with a hill-contour illustration and a sign-in form for authorised students and staff.",
+        alt: "School portal sign-in page in dark mode, with a hill-contour illustration and a sign-in form for authorised students and staff.",
       },
       {
         label: "Sign in, light",
@@ -68,8 +64,6 @@ export const projects: readonly WorkProject[] = [
     name: "Saviour Digital Solutions",
     summary:
       "A mobile-first business website for a digital agency in Blantyre, Malawi. It presents web development, digital marketing and data collection services and tiered pricing packages, with interactive small-business demos, WhatsApp click-to-chat and a dynamic quote request form for local entrepreneurs.",
-    role: "Developer",
-    builtWith: "HTML, CSS and JavaScript",
     liveUrl: "https://saviourdigitalsolutions.netlify.app/",
     images: [
       {

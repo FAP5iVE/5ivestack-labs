@@ -35,16 +35,6 @@ export function WorkSection() {
                 <p className="mt-4 max-w-[var(--measure)] text-body text-ink-muted">
                   {project.summary}
                 </p>
-                <p className="mt-6 text-body">
-                  <span className="text-ink-muted">Our role: </span>
-                  {project.role}
-                </p>
-                {project.builtWith ? (
-                  <p className="mt-1 text-body">
-                    <span className="text-ink-muted">Built with: </span>
-                    {project.builtWith}
-                  </p>
-                ) : null}
               </div>
             </div>
             <div className="lg:col-span-8">
