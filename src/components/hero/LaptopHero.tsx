@@ -98,10 +98,10 @@ export function LaptopHero() {
                     <p className="mt-6 max-w-[var(--measure)] text-lead">software, systems, technology solutions engineered for real-world impact</p>
                     <div className="mt-8 flex flex-wrap items-center gap-6">
                       <a
-                        href={site.emailEnquiryHref}
+                        href="#consult"
                         className="inline-flex min-h-11 items-center rounded-control bg-orange px-6 text-body font-medium text-ink"
                       >
-                        Email us
+                        Start a consultation
                       </a>
                       <a
                         href={site.whatsappHref}

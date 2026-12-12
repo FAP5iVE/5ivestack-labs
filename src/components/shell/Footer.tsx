@@ -35,12 +35,6 @@ export function Footer() {
             {site.email}
           </a>
           <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-2">
-            <Link
-              href="/#consult"
-              className="inline-flex min-h-11 items-center rounded-control bg-orange px-6 text-body font-medium text-ink"
-            >
-              Start a consultation
-            </Link>
             <a href={site.phoneHref} className="inline-flex min-h-11 items-center text-body text-paper underline underline-offset-4">
               Call {site.phoneDisplay}
             </a>

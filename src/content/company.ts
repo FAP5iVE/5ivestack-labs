@@ -125,10 +125,14 @@ export const about = {
         "Builds reliable mobile and desktop applications that simplify processes, raise productivity and meet real needs.",
     },
   ] as readonly Person[],
-  closing: {
-    title: "From an idea to a working solution.",
-    text: "Whether you are a startup building a first product, a business ready to grow, or an institution that needs a smarter system, we are ready to build with you.",
-    action: "Let's build something that moves you forward.",
+  careers: {
+    title: "Build technology that matters with us.",
+    text: "We are a small team of engineers in Blantyre. If you build software, web or mobile products, or work with electronics and networks, we would like to hear from you.",
+    howTo: "Send your CV and a few lines about something you have built.",
+    noRoles: "No roles are listed at the moment, but we welcome applications.",
+    action: "Send your CV",
+    /** Open roles. Add { title, summary } entries and they appear on the About page. */
+    roles: [] as readonly { title: string; summary: string }[],
   },
 } as const;
 

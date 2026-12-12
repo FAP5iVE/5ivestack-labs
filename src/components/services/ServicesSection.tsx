@@ -35,12 +35,6 @@ export function ServicesSection() {
               <p className="mt-3 text-body text-ink-muted">
                 <span className="font-medium text-ink">{advice.name}.</span> {advice.text}
               </p>
-              <a
-                href="#consult"
-                className="mt-4 inline-flex min-h-11 items-center border-b-2 border-orange text-body font-medium"
-              >
-                {advice.action}
-              </a>
             </div>
           </div>
         </div>

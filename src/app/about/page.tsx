@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { about } from "@/content/company";
 import { site } from "@/content/site";
 
@@ -25,7 +24,7 @@ export default function AboutPage() {
               id="about-h1"
               className="mt-4 font-display font-wide text-display font-bold"
             >
-              We build what moves business forward.
+              Engineering and technology, built in Blantyre.
             </h1>
             <p className="mt-8 max-w-[var(--measure)] text-lead">{about.lead}</p>
             {about.story.map((p) => (
@@ -74,35 +73,40 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section aria-labelledby="closing-title" className="mt-24 pb-8 pt-16">
+      <section id="careers" aria-labelledby="careers-title" className="mt-24 scroll-mt-24 pb-8 pt-16">
         <div className="grid-page gap-y-8">
-          <div className="col-span-full lg:col-span-9">
+          <div className="col-span-full lg:col-span-5">
+            <p className="text-small font-medium text-cobalt">Careers</p>
             <h2
-              id="closing-title"
-              className="font-display font-wide text-headline font-semibold lg:text-display"
+              id="careers-title"
+              className="mt-4 font-display font-wide text-headline font-semibold lg:text-display"
             >
-              {about.closing.title}
+              {about.careers.title}
             </h2>
-            <p className="mt-6 max-w-[var(--measure)] text-lead text-ink-muted">
-              {about.closing.text}
-            </p>
-            <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-2">
-              <Link
-                href="/#consult"
-                className="inline-flex min-h-11 items-center rounded-control bg-orange px-6 py-3 text-body font-medium text-ink"
-              >
-                {about.closing.action}
-              </Link>
-              <a
-                href={site.whatsappHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-11 items-center text-body underline underline-offset-4"
-              >
-                Message us on WhatsApp
-                <span className="sr-only"> (opens in a new tab)</span>
-              </a>
-            </div>
+          </div>
+          <div className="col-span-full lg:col-span-7">
+            <p className="max-w-[var(--measure)] text-lead">{about.careers.text}</p>
+            {about.careers.roles.length > 0 ? (
+              <ul className="mt-8 grid gap-y-6">
+                {about.careers.roles.map((r) => (
+                  <li key={r.title}>
+                    <h3 className="font-display text-title font-semibold">{r.title}</h3>
+                    <p className="mt-1 max-w-[var(--measure)] text-body text-ink-muted">{r.summary}</p>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="mt-6 max-w-[var(--measure)] text-body text-ink-muted">
+                {about.careers.noRoles}
+              </p>
+            )}
+            <p className="mt-6 max-w-[var(--measure)] text-body">{about.careers.howTo}</p>
+            <a
+              href={`mailto:${site.email}?subject=${encodeURIComponent("Application to 5iveStack Labs")}`}
+              className="mt-6 inline-flex min-h-11 items-center border-b-2 border-orange text-body font-medium"
+            >
+              {about.careers.action}
+            </a>
           </div>
         </div>
       </section>
