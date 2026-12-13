@@ -279,37 +279,33 @@
     pointer-events: none;
     opacity: clamp(0, calc(1 - (var(--lid, 0) - 0.2) * 3.5), 1);
   }
-  .hero-teaser-line {
-    /* Phones: the words wrap by themselves into a tall centred stack. */
-    font-size: clamp(3.25rem, 1.5rem + 7.4vw, 9rem);
-    font-stretch: 112%;
-    font-weight: 700;
-    line-height: 0.95;
-    letter-spacing: -0.035em;
-  }
-  .hero-br {
-    display: none;
-  }
   /*
-    Tablet and up (D-79): exactly three centred lines, in capitals, tall and tight, with the last
-    word in orange: THERE'S A BUSINESS / RUNNING IN / HERE. The size follows the narrower of the
-    width and the height, so three lines never push the laptop off a short laptop screen.
+    Teaser type (D-79, D-80): tall, narrow, heavy capitals, centred, with the last word in orange.
+    Desktop: THERE'S A BUSINESS / RUNNING IN / HERE. in three lines. Phone: THERE'S A / BUSINESS /
+    RUNNING IN / HERE. in four, as big as the width allows. The size follows the narrower of the
+    width and the height, so the laptop is never pushed off a short screen.
   */
+  .hero-teaser-line {
+    font-stretch: 82%;
+    font-weight: 800;
+    text-transform: uppercase;
+    font-size: min(17.6vw, 8.2rem);
+    line-height: 0.9;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+  }
+  .hero-word-accent {
+    color: var(--color-orange);
+  }
+  .hero-br-phone {
+    display: inline;
+  }
   @media (min-width: 40rem) {
-    .hero-br {
-      display: inline;
+    .hero-br-phone {
+      display: none;
     }
     .hero-teaser-line {
-      font-stretch: 82%;
-      font-weight: 800;
-      text-transform: uppercase;
       font-size: min(10.4vw, 13.5vh);
-      line-height: 0.9;
-      letter-spacing: -0.02em;
-      white-space: nowrap;
-    }
-    .hero-word-accent {
-      color: var(--color-orange);
     }
   }
   .hero-word {

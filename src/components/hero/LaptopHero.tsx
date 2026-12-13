@@ -138,8 +138,15 @@ export function LaptopHero() {
                       <span className={`hero-word${i === teaserWords.length - 1 ? " hero-word-accent" : ""}`}>
                         <span style={{ "--i": i } as CSSProperties}>{word}</span>
                       </span>
-                      {/* Three lines from tablet width up; on a phone the words wrap by themselves. */}
-                      {i === 2 || i === 4 ? <br className="hero-br" /> : " "}
+                      {/* Desktop: three lines. Phone: four, so each word can be as big as the width allows. */}
+                      {i === 2 || i === 4 ? (
+                        <br />
+                      ) : (
+                        <>
+                          {" "}
+                          {i === 1 && <br className="hero-br-phone" />}
+                        </>
+                      )}
                     </Fragment>
                   ))}
                 </p>
