@@ -467,7 +467,7 @@ export function mountLaptop(opts: LaptopRigOptions): LaptopRig | null {
     const fontPx = teaserLine ? parseFloat(getComputedStyle(teaserLine).fontSize) : 0;
     // One line on a wide, short screen: tuck less, or the lid cuts into the middle of the words.
     const oneLine = teaserLine ? teaserLine.offsetHeight < fontPx * 1.5 : false;
-    const tuck = W < 640 ? 0.1 : oneLine ? 0.15 : 0.4;
+    const tuck = W < 640 ? 0.1 : oneLine ? 0.15 : 0.18;
     const overlap = fontPx * tuck;
     // Height, not position: the teaser is placed from the laptop (--idle-top), so its offset would feed back.
     const bandTop = teaserBox ? 24 + teaserBox.offsetHeight - overlap : 24;

@@ -280,21 +280,36 @@
     opacity: clamp(0, calc(1 - (var(--lid, 0) - 0.2) * 3.5), 1);
   }
   .hero-teaser-line {
-    /* Larger than the hero token: the headline is the whole teaser, so it can be big. It spans
-       the full width, which still leaves a margin at 1024 px and up. */
+    /* Phones: the words wrap by themselves into a tall centred stack. */
     font-size: clamp(3.25rem, 1.5rem + 7.4vw, 9rem);
+    font-stretch: 112%;
+    font-weight: 700;
     line-height: 0.95;
     letter-spacing: -0.035em;
   }
-  /* On short screens the headline steps down a size so the laptop keeps room below it. */
-  @media (max-height: 50rem) {
-    .hero-teaser-line {
-      font-size: min(clamp(2.5rem, 1rem + 5.2vw, 6rem), 9.5vh);
-    }
+  .hero-br {
+    display: none;
   }
-  @media (max-height: 38rem) {
+  /*
+    Tablet and up (D-79): exactly three centred lines, in capitals, tall and tight, with the last
+    word in orange: THERE'S A BUSINESS / RUNNING IN / HERE. The size follows the narrower of the
+    width and the height, so three lines never push the laptop off a short laptop screen.
+  */
+  @media (min-width: 40rem) {
+    .hero-br {
+      display: inline;
+    }
     .hero-teaser-line {
-      font-size: clamp(2rem, 0.5rem + 4vw, 4rem);
+      font-stretch: 82%;
+      font-weight: 800;
+      text-transform: uppercase;
+      font-size: min(10.4vw, 13.5vh);
+      line-height: 0.9;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+    .hero-word-accent {
+      color: var(--color-orange);
     }
   }
   .hero-word {

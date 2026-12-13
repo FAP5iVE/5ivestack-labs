@@ -131,13 +131,15 @@ export function LaptopHero() {
               <div data-teaser-box className="text-center">
                 <p
                   data-teaser-line
-                  className="hero-teaser-line font-display font-wide font-bold text-paper"
+                  className="hero-teaser-line font-display text-paper"
                 >
                   {teaserWords.map((word, i) => (
                     <Fragment key={i}>
-                      <span className="hero-word">
+                      <span className={`hero-word${i === teaserWords.length - 1 ? " hero-word-accent" : ""}`}>
                         <span style={{ "--i": i } as CSSProperties}>{word}</span>
-                      </span>{" "}
+                      </span>
+                      {/* Three lines from tablet width up; on a phone the words wrap by themselves. */}
+                      {i === 2 || i === 4 ? <br className="hero-br" /> : " "}
                     </Fragment>
                   ))}
                 </p>
