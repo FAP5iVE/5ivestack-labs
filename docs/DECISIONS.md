@@ -431,3 +431,6 @@ Source of the original plan: https://claude.ai/artifact/NDUbsn3XwpXhLgS4CvWpre (
 
 ## D-80 Same tall capital teaser on phones (13 Dec 2026)
 **Decision:** The phone teaser now uses the same narrow, heavy capitals with "HERE." in orange as tablet and desktop (D-79), in four centred lines (THERE'S A / BUSINESS / RUNNING IN / HERE.) at up to 17.6 vw, which leaves a margin of about 24 px each side at 390 px wide. The earlier wide mixed-case phone stack is retired. Checked at 320, 360, 390 and 430 px wide.
+
+## D-81 Menu: smaller titles, no descriptions (15 Dec 2026)
+**Decision:** The Menu shows each page and section as a plain title only; the line of blue description under each is removed (and the unused `description` field is deleted from the nav list). Titles are smaller (title size on phones, headline size from the medium breakpoint up, was headline and display) with tighter spacing, so all six entries and the contact links fit on one screen without scrolling on a laptop or a phone. Applies to desktop and mobile.

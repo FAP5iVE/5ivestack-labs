@@ -8,8 +8,8 @@ import { lockScroll } from "@/lib/scroll";
 /*
   Site menu (D-67, replacing the command palette, D-20). A full-screen ink sheet built on the
   browser's own <dialog>: focus stays inside, Escape closes it, and the page behind cannot be
-  read by screen readers. It shows every page and section as large type with a one-line
-  description, then the ways to reach us. Nothing to type, no shortcuts to learn.
+  read by screen readers. It shows every page and section as a plain title (no descriptions, D-81),
+  then the ways to reach us. Nothing to type, no shortcuts to learn.
   While it is open, smooth scrolling is paused so the page behind stays still.
 */
 export function SiteMenu() {
@@ -83,19 +83,18 @@ export function SiteMenu() {
           </div>
 
           <nav aria-label="Menu" className="col-span-full mt-12 lg:col-span-7">
-            <ul className="flex flex-col gap-4">
+            <ul className="flex flex-col gap-2">
               {navItems.map((item) => (
                 <li key={item.href}>
                   <a href={item.href} onClick={close} className={row}>
-                    <span className="inline-block font-display font-wide text-headline font-bold md:text-display">
+                    <span className="inline-block font-display font-wide text-title font-bold md:text-headline">
                       {item.label}
                       <span
                         aria-hidden
                         className="block h-0.5 w-0 bg-orange transition-[width] duration-300 ease-[var(--ease-out-expo)] group-hover:w-full group-focus-visible:w-full"
                       />
                     </span>
-                    <span className="mt-1 block text-body text-sky">{item.description}</span>
-                  </a>
+                                  </a>
                 </li>
               ))}
             </ul>
