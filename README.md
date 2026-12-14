@@ -30,7 +30,7 @@ A working system has several parts. We build and install all of them, so a clien
 3. **Our work.** Real projects shown in a browser frame with a tab for each screen, such as the school system built for Chikangawa Hills Academy and a live site for Saviour Digital Solutions.
 4. **Start a consultation.** A three-step request form. It asks what the visitor needs, who they are and what they want done, then emails the request to the team. Phone and WhatsApp are always shown as alternatives.
 5. **About.** A short introduction and the team on the home page, with the full story, vision, mission and team on its own page.
-6. **Footer.** The email address, phone and WhatsApp, the current time in Malawi, and the Privacy Notice.
+6. **Footer.** One call-to-action button, the contact details (email, WhatsApp, phone), the current time in Malawi, and the Privacy Notice.
 7. **Privacy Notice.** A reviewed notice that explains what the site collects and why.
 
 ## How we decide what goes on the site

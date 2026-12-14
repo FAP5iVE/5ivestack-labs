@@ -1,4 +1,3 @@
-import { site } from "@/content/site";
 import { consultEnabled } from "@/lib/consult-config";
 import { ConsultForm } from "./ConsultForm";
 
@@ -21,8 +20,7 @@ export function ConsultSection() {
             Start a consultation
           </h2>
           <p className="mt-4 max-w-[var(--measure)] text-body text-ink-muted">
-            Tell us what you need in three short steps. We reply by email, and we can follow up by
-            phone or WhatsApp if you prefer.
+            Tell us your name, your number and what you need. We will call or message you on WhatsApp.
           </p>
         </div>
         <div className="relative col-span-full lg:col-span-8">
@@ -31,37 +29,13 @@ export function ConsultSection() {
           ) : (
             <div className="border-t border-rule pt-8">
               <p className="max-w-[var(--measure)] text-body">
-                Online requests open soon. Until then, contact us directly:
+                Online requests open soon. Until then, you can reach us on WhatsApp, by phone or by
+                email: the details are{" "}
+                <a href="#contact" className="text-cobalt underline underline-offset-4">
+                  at the foot of this page
+                </a>
+                .
               </p>
-              <ul className="mt-4 flex flex-col">
-                <li>
-                  <a
-                    href={site.emailEnquiryHref}
-                    className="inline-flex min-h-11 items-center text-body text-cobalt underline underline-offset-4"
-                  >
-                    {site.email}
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href={site.phoneHref}
-                    className="inline-flex min-h-11 items-center text-body text-cobalt underline underline-offset-4"
-                  >
-                    {site.phoneDisplay}
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href={site.whatsappHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex min-h-11 items-center text-body text-cobalt underline underline-offset-4"
-                  >
-                    WhatsApp
-                    <span className="sr-only"> (opens in a new tab)</span>
-                  </a>
-                </li>
-              </ul>
             </div>
           )}
         </div>

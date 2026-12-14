@@ -5,8 +5,8 @@ import { site } from "@/content/site";
 import { MalawiClock } from "./MalawiClock";
 
 /*
-  Footer (decision D-76, replacing D-63). Dark ink, like the dark viewports. Three parts, top to
-  bottom: the invitation with the ways to reach us, the brand with its links grouped under plain
+  Footer (decision D-76, replacing D-63; contact details moved to one place in D-82). Dark ink,
+  like the dark viewports. Three parts, top to bottom: the invitation (one button), the brand with its links grouped under plain
   titles, and one line of small print. Groups are separated by space and by size, not by rules.
   Links to sections use "/#id" so they also work from /privacy. The page links come from
   navItems, so the footer never lists something the header and Menu do not.
@@ -26,39 +26,24 @@ const groups = [
 
 export function Footer() {
   const year = new Date().getFullYear();
-  const consult = byLabel(["Consult"])[0];
   return (
-    <footer data-viewport className="mt-12 bg-ink text-paper md:mt-16">
+    <footer id="contact" data-viewport className="mt-12 bg-ink text-paper md:mt-16">
       <div className="grid-page gap-y-16 pb-12 pt-16 md:pt-24">
-        {/* 1. The invitation and the ways to reach us */}
-        <div className="col-span-full flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-          <div className="lg:flex-1">
-            <p className="text-small font-medium text-sky">Start a project</p>
-            <p className="mt-4 font-display font-wide text-headline font-bold md:text-display">
-              Have a system in mind?
-            </p>
-          </div>
-          <div>
-            <a
-              href={site.emailEnquiryHref}
-              className="inline-block min-h-11 border-b-2 border-orange font-display text-title font-semibold [overflow-wrap:anywhere] transition-colors duration-300 hover:text-sky"
-            >
-              {site.email}
-            </a>
-            <div className="mt-4 flex flex-wrap items-center gap-x-6">
-              <a href={site.phoneHref} className={linkClass}>
-                Call {site.phoneDisplay}
-              </a>
-              <a href={site.whatsappHref} target="_blank" rel="noopener noreferrer" className={linkClass}>
-                WhatsApp
-                <span className="sr-only"> (opens in a new tab)</span>
-              </a>
-            </div>
-          </div>
+        {/* 1. The invitation: one action, one button */}
+        <div className="col-span-full flex flex-col items-start gap-8 lg:flex-row lg:items-end lg:justify-between">
+          <p className="font-display font-wide text-headline font-bold md:text-display">
+            Have a system in mind?
+          </p>
+          <Link
+            href="/#consult"
+            className="inline-flex min-h-11 items-center rounded-control bg-orange px-6 text-body font-medium text-ink"
+          >
+            Start a consultation
+          </Link>
         </div>
 
         {/* 2. Who we are, and where to go */}
-        <div className="col-span-full grid grid-cols-2 gap-x-6 gap-y-12 lg:grid-cols-[1.6fr_1fr_1fr_1fr]">
+        <div className="col-span-full grid grid-cols-2 gap-x-6 gap-y-12 lg:grid-cols-[1.4fr_1fr_1fr_1.4fr]">
           <div className="col-span-full lg:col-span-1">
             <Link href="/" aria-label="5iveStack Labs, home" className="inline-block">
               <Image
@@ -97,30 +82,23 @@ export function Footer() {
 
           <nav aria-labelledby="footer-contact">
             <h2 id="footer-contact" className="text-small font-medium text-paper">
-              Get in touch
+              Contact
             </h2>
             <ul className="mt-2">
-              {consult && (
-                <li>
-                  <Link href={consult.href} className={linkClass}>
-                    {consult.label}
-                  </Link>
-                </li>
-              )}
               <li>
-                <a href={site.emailHref} className={linkClass}>
-                  Email us
+                <a href={site.emailHref} className={`${linkClass} [overflow-wrap:anywhere]`}>
+                  {site.email}
                 </a>
               </li>
               <li>
                 <a href={site.whatsappHref} target="_blank" rel="noopener noreferrer" className={linkClass}>
-                  WhatsApp
+                  WhatsApp {site.phoneDisplay}
                   <span className="sr-only"> (opens in a new tab)</span>
                 </a>
               </li>
               <li>
                 <a href={site.phoneHref} className={linkClass}>
-                  Call us
+                  Call {site.phoneDisplay}
                 </a>
               </li>
             </ul>

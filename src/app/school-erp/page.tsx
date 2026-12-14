@@ -70,7 +70,7 @@ export default function SchoolErpPage() {
                 href="/#consult"
                 className="inline-flex min-h-11 items-center rounded-control bg-orange px-6 text-body font-medium text-ink"
               >
-                Ask for a demonstration
+                Start a consultation
               </Link>
             </div>
           </div>

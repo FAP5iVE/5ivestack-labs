@@ -68,5 +68,5 @@ export const advice = {
   title: "Not sure what you need?",
   name: "IT and technical consultation",
   text: "Talk to us before you build. We give practical advice on equipment, networks and software, so you choose the right system before you spend money.",
-  action: "Ask for advice",
+  action: "Start a consultation",
 } as const;

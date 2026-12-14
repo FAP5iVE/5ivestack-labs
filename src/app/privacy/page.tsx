@@ -34,7 +34,7 @@ function Section({ id, title, children }: { id: string; title: string; children:
 
 const collected = [
   {
-    what: "Enquiry details you give us through our consultation form: name, email address, phone number if you give one, type of organisation, the services you are interested in, and your message.",
+    what: "Enquiry details you give us through our consultation form: your name, your phone number and what you tell us you need.",
     why: "To reply to you, understand what you need, and prepare a consultation or quotation.",
     basis:
       "Steps taken at your request before entering a contract, and your consent (Act, section 8(2)(b)(i) and 8(2)(a); GDPR Article 6(1)(b) and 6(1)(a)).",

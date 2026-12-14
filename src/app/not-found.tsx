@@ -26,7 +26,7 @@ export default function NotFound() {
                 href="/#consult"
                 className="inline-flex min-h-11 items-center text-body underline underline-offset-4"
               >
-                Contact us
+                Start a consultation
               </Link>
             </div>
           </div>

@@ -101,7 +101,7 @@ export function SiteMenu() {
           </nav>
 
           <div className="col-span-full mt-16 lg:col-span-4 lg:col-start-9 lg:mt-12">
-            <p className="text-small font-medium text-sky">Talk to us</p>
+            <p className="text-small font-medium text-sky">Contact</p>
             <ul className="mt-4 flex flex-col gap-1">
               <li>
                 <a

@@ -103,14 +103,6 @@ export function LaptopHero() {
                       >
                         Start a consultation
                       </a>
-                      <a
-                        href={site.whatsappHref}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex min-h-11 items-center text-body underline underline-offset-4"
-                      >
-                        Message us on WhatsApp
-                      </a>
                     </div>
                   </div>
                 </div>

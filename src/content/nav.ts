@@ -17,7 +17,7 @@ const all: (NavItem & { show: boolean })[] = [
   { label: "About", href: "/about", show: true },
   { label: "Team", href: "/team", show: true },
   { label: "Questions", href: "/#faq", show: ready.faq },
-  { label: "Consult", href: "/#consult", show: true },
+  { label: "Consultation", href: "/#consult", show: true },
 ];
 
 export const navItems: readonly NavItem[] = all

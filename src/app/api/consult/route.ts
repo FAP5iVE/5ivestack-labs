@@ -1,7 +1,7 @@
 import { privacy } from "@/content/privacy";
 import { site } from "@/content/site";
 import { consultEnabled } from "@/lib/consult-config";
-import { ORG_OPTIONS, SERVICE_OPTIONS, labelFor, validate } from "@/lib/consult";
+import { validate } from "@/lib/consult";
 
 /*
   Consultation request endpoint (decisions D-40, D-41). Sends one plain-text email
@@ -83,13 +83,9 @@ export async function POST(request: Request) {
     "New consultation request from the website.",
     "",
     `Name: ${v.name}`,
-    `Email: ${v.email}`,
-    `Phone: ${v.phone || "not given"}`,
-    `Organisation type: ${labelFor(ORG_OPTIONS, v.org)}`,
-    "Interested in:",
-    ...v.services.map((s) => `- ${labelFor(SERVICE_OPTIONS, s)}`),
+    `Phone (call or WhatsApp): ${v.phone}`,
     "",
-    "Message:",
+    "What they need:",
     v.message,
     "",
     `Consent: the visitor ticked the Privacy Notice checkbox on ${new Date().toISOString()}.`,
@@ -104,7 +100,6 @@ export async function POST(request: Request) {
     body: JSON.stringify({
       from,
       to: [to],
-      reply_to: [v.email],
       subject: `Consultation request from ${v.name}`,
       text,
     }),

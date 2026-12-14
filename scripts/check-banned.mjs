@@ -20,6 +20,7 @@ export const rules = [
   { id: "card", re: /<Card(Header|Content|Footer|Title)?\b|\bCard(Header|Content)\b/, why: "no card wrappers" },
   { id: "bounce", re: /animate-(bounce|pulse|ping)|ease-(bounce|elastic)|\b(elastic|bounce|back)\.(out|in)/, why: "no bounce or elastic easing" },
   { id: "hover-scale", re: /(group-)?hover:scale-/, why: "no image or element scale on hover" },
+  { id: "orange-text", re: /\btext-orange\b/, why: "orange text is only about 2.8:1 on paper and fails WCAG; use orange for fills and lines, or ink and cobalt for text" },
   { id: "em-dash", re: /\u2014/, why: "no em dashes in copy" },
   { id: "emoji", re: /\p{Extended_Pictographic}/u, why: "no emoji" },
 ];
