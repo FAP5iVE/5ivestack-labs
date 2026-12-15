@@ -460,3 +460,16 @@ Source of the original plan: https://claude.ai/artifact/NDUbsn3XwpXhLgS4CvWpre (
 
 **Open:** the message field is still required (it qualifies the lead and is what institutions expect to write). If real numbers show people leaving at that box, make it optional. A confirmation email to the visitor is worth adding once a domain is verified in Resend.
 
+## D-84 School ERP has its own consultation form (15 Dec 2026)
+**Decision:** The `/school-erp` page now carries its own "Start a consultation about the School ERP" form, and its buttons go to it (the home form stays for everything else). It is the same component and the same endpoint as the home form with `kind="school-erp"`, so the checks, spam traps, rate limit, Reply-To and privacy layer are identical.
+
+**Why:** A school is the buyer, not a person: the useful first facts are which school and how big, not a paragraph about "what do you need". The product is also defined (admissions, fees, results and so on), so the open question can be one short line. Fewer words to write for a headteacher, a better-prepared first call for us.
+
+**Fields (D-83 rules apply):** your name; your school (required); how can we reach you (email and/or phone, at least one); how many pupils (optional, a list: up to 200, 201 to 500, 501 to 1,000, more than 1,000, not sure); what should it fix first (optional, a hint says "for example fees, results or admissions"); the consent box. Only name, school, a way to reach you and consent are required. Optional fields are marked "(optional)". The home form's message stays required because it has no other context.
+
+**The email we receive:** subject "School ERP request from {name}, {school}", with School and Pupils lines, "What they want fixed first", and a Reply-To when an email was given. The thank-you and the line under the button say we reply within one working day "to agree a time to show you the School ERP".
+
+**Considered and rejected:** tick-lists of the eight modules (D-82 removed ticks; eight rows is a long scroll on a phone, and one written line is quicker for the visitor and more telling for us); a "demonstration or quotation" choice (the call settles it, and the live demonstration is on the same page); a role field (learned on the call); a price or budget field (no figures are published or invented).
+
+**Privacy:** the Privacy Notice and its draft now say that on the School ERP form we also ask for the school's name and, if the visitor chooses, its size. The school's name is not personal data on its own, but it identifies the sender's workplace, so it is declared.
+

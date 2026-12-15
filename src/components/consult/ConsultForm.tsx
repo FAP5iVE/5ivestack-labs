@@ -3,7 +3,13 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { privacy } from "@/content/privacy";
 import { site } from "@/content/site";
-import { validate, type ConsultField, type FieldErrors } from "@/lib/consult";
+import {
+  PUPIL_RANGES,
+  validate,
+  type ConsultField,
+  type ConsultKind,
+  type FieldErrors,
+} from "@/lib/consult";
 
 /*
   Consultation form (D-40 to D-42, shortened in D-82, reworked from research in D-83). One screen,
@@ -16,19 +22,40 @@ import { validate, type ConsultField, type FieldErrors } from "@/lib/consult";
 
 type Values = {
   name: string;
+  school: string;
+  pupils: string;
   email: string;
   phone: string;
   message: string;
   consent: boolean;
 };
 
-const EMPTY: Values = { name: "", email: "", phone: "", message: "", consent: false };
+const EMPTY: Values = {
+  name: "",
+  school: "",
+  pupils: "",
+  email: "",
+  phone: "",
+  message: "",
+  consent: false,
+};
 
 // Where the cursor goes when a request fails: the first problem, in page order. A problem with the
 // pair (neither given) lands on the email box.
-const FOCUS_ORDER: ConsultField[] = ["name", "contact", "email", "phone", "message", "consent"];
+const FOCUS_ORDER: ConsultField[] = [
+  "name",
+  "school",
+  "contact",
+  "email",
+  "phone",
+  "pupils",
+  "message",
+  "consent",
+];
 const FIELD_ID: Record<ConsultField, string> = {
   name: "consult-name",
+  school: "consult-school",
+  pupils: "consult-pupils",
   contact: "consult-email",
   email: "consult-email",
   phone: "consult-phone",
@@ -44,7 +71,8 @@ const hintClass = "mt-1 max-w-[var(--measure)] text-small text-ink-muted";
 const buttonPrimary =
   "inline-flex min-h-11 items-center rounded-control bg-orange px-6 text-body font-medium text-ink disabled:opacity-60";
 
-export function ConsultForm() {
+export function ConsultForm({ kind = "general" }: { kind?: ConsultKind }) {
+  const erp = kind === "school-erp";
   const [values, setValues] = useState<Values>(EMPTY);
   const [errors, setErrors] = useState<FieldErrors>({});
   const [status, setStatus] = useState<"idle" | "sending" | "error" | "done">("idle");
@@ -70,7 +98,7 @@ export function ConsultForm() {
     if (!attempted) return;
     // Keep only the errors already on screen that are still wrong: fixing a field clears its
     // message at once, and typing in one field never makes a new error appear in another.
-    const result = validate(next);
+    const result = validate({ ...next, kind });
     setErrors((shown) => {
       if (result.ok) return {};
       const still: FieldErrors = {};
@@ -89,7 +117,7 @@ export function ConsultForm() {
   }
 
   async function send() {
-    const result = validate(values);
+    const result = validate({ ...values, kind });
     if (!result.ok) {
       setAttempted(true);
       showErrors(result.errors);
@@ -104,6 +132,7 @@ export function ConsultForm() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...values,
+          kind,
           website: trap,
           elapsedMs: Date.now() - startedAt.current,
         }),
@@ -164,8 +193,8 @@ export function ConsultForm() {
           Thank you{values.name ? `, ${values.name.split(" ")[0]}` : ""}.
         </h3>
         <p className="mt-4 max-w-[var(--measure)] text-body">
-          We have your request. We will reply within {site.consultReply}, {how}, to agree a time to
-          talk. If you do not hear from us by then, use the contact details in the Menu.
+          We have your request. We will reply within {site.consultReply}, {how}, to agree a time to{" "}
+          {erp ? "show you the School ERP" : "talk"}. If you do not hear from us by then, use the contact details in the Menu.
         </p>
       </div>
     );
@@ -217,6 +246,27 @@ export function ConsultForm() {
         />
         {fieldError("name")}
       </div>
+
+      {erp ? (
+        <div className="mt-6">
+          <label htmlFor="consult-school" className="text-body font-medium">
+            Your school
+          </label>
+          <input
+            id="consult-school"
+            type="text"
+            autoComplete="organization"
+            required
+            maxLength={120}
+            value={values.school}
+            onChange={(e) => set("school", e.target.value)}
+            aria-invalid={errors.school ? true : undefined}
+            aria-describedby={describedBy(errors.school && "err-school")}
+            className={`${inputClass} ${invalid("school")}`}
+          />
+          {fieldError("school")}
+        </div>
+      ) : null}
 
       <fieldset className="m-0 mt-6 min-w-0 border-0 p-0">
         <legend className="p-0 text-body font-medium">How can we reach you?</legend>
@@ -274,17 +324,44 @@ export function ConsultForm() {
         </div>
       </fieldset>
 
+      {erp ? (
+        <div className="mt-6">
+          <label htmlFor="consult-pupils" className="text-body font-medium">
+            How many pupils? <span className="font-normal text-ink-muted">(optional)</span>
+          </label>
+          <select
+            id="consult-pupils"
+            value={values.pupils}
+            onChange={(e) => set("pupils", e.target.value)}
+            aria-invalid={errors.pupils ? true : undefined}
+            aria-describedby={describedBy(errors.pupils && "err-pupils")}
+            className={`${inputClass} ${invalid("pupils")}`}
+          >
+            <option value="">Choose one</option>
+            {PUPIL_RANGES.map((range) => (
+              <option key={range} value={range}>
+                {range}
+              </option>
+            ))}
+          </select>
+          {fieldError("pupils")}
+        </div>
+      ) : null}
+
       <div className="mt-6">
         <label htmlFor="consult-message" className="text-body font-medium">
-          What do you need?
+          {erp ? "What should it fix first?" : "What do you need?"}
+          {erp ? <span className="font-normal text-ink-muted"> (optional)</span> : null}
         </label>
         <p id="hint-message" className={hintClass}>
-          A few sentences is enough: who you are, what you need and when.
+          {erp
+            ? "For example fees, results or admissions. A sentence is enough."
+            : "A few sentences is enough: who you are, what you need and when."}
         </p>
         <textarea
           id="consult-message"
-          rows={4}
-          required
+          rows={erp ? 3 : 4}
+          required={!erp}
           maxLength={2000}
           value={values.message}
           onChange={(e) => set("message", e.target.value)}
@@ -336,7 +413,7 @@ export function ConsultForm() {
         </button>
         <p className="mt-4 max-w-[var(--measure)] text-small text-ink-muted">
           What happens next: we read your request and reply within {site.consultReply} to agree a
-          time to talk.
+          time to {erp ? "show you the School ERP" : "talk"}.
         </p>
       </div>
     </form>

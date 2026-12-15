@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ConsultSection } from "@/components/consult/ConsultSection";
 import { ProjectViewer } from "@/components/work/ProjectViewer";
 import { products } from "@/content/company";
 import { projects } from "@/content/work";
@@ -66,12 +67,12 @@ export default function SchoolErpPage() {
               name, colours and website, and build it around your needs and your size.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-2">
-              <Link
-                href="/#consult"
+              <a
+                href="#consult"
                 className="inline-flex min-h-11 items-center rounded-control bg-orange px-6 text-body font-medium text-ink"
               >
                 Start a consultation
-              </Link>
+              </a>
             </div>
           </div>
         </div>
@@ -167,15 +168,11 @@ export default function SchoolErpPage() {
         </div>
       </section>
 
-      <section aria-label="Next step" className="mt-12 pb-8 md:mt-16">
+      <ConsultSection kind="school-erp" />
+
+      <section aria-label="Next step" className="mt-8 pb-8 md:mt-12">
         <div className="grid-page">
-          <div className="col-span-full flex flex-wrap gap-x-8 gap-y-2">
-            <Link
-              href="/#consult"
-              className="inline-flex min-h-11 items-center border-b-2 border-orange text-body font-medium"
-            >
-              Ask about the School ERP for your school
-            </Link>
+          <div className="col-span-full">
             <Link
               href="/"
               className="inline-flex min-h-11 items-center text-body underline underline-offset-4"

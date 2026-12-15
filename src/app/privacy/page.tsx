@@ -34,7 +34,7 @@ function Section({ id, title, children }: { id: string; title: string; children:
 
 const collected = [
   {
-    what: "Enquiry details you give us through our consultation form: your name, your email address or phone number (whichever you give) and what you tell us you need.",
+    what: "Enquiry details you give us through our consultation form: your name, your email address or phone number (whichever you give) and what you tell us you need. On the School ERP form we also ask for your school's name and, if you choose, its size.",
     why: "To reply to you, understand what you need, and prepare a consultation or quotation.",
     basis:
       "Steps taken at your request before entering a contract, and your consent (Act, section 8(2)(b)(i) and 8(2)(a); GDPR Article 6(1)(b) and 6(1)(a)).",

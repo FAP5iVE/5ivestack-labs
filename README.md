@@ -28,7 +28,7 @@ A working system has several parts. We build and install all of them, so a clien
 1. **The opening screen.** A closed laptop that opens as the visitor scrolls. Before the first scroll it already says what the company does, and it invites a click or a scroll. Visitors on a slow connection, a low-memory device or a reduced-motion setting automatically get a plain, fast version with a photo and the same words.
 2. **Services.** The five parts above, from the device to the app, joined by one line that fills as you read. Plain words first, technical terms in brackets.
 3. **Our work.** Real projects shown in a browser frame with a tab for each screen, such as the school system built for Chikangawa Hills Academy and a live site for Saviour Digital Solutions.
-4. **Start a consultation.** A one-screen request form: name, an email address or a phone number (or both), and what they need. It emails the request to the team; when the visitor gave an email, Reply goes straight to them.
+4. **Start a consultation.** A one-screen request form: name, an email address or a phone number (or both), and what they need. It emails the request to the team; when the visitor gave an email, Reply goes straight to them. The School ERP page has its own version of the form that also asks for the school's name and size.
 5. **About.** A short introduction and the team on the home page, with the full story, vision, mission and team on its own page.
 6. **Footer.** One call-to-action button, the contact details (email, WhatsApp, phone), the current time in Malawi, and the Privacy Notice.
 7. **Privacy Notice.** A reviewed notice that explains what the site collects and why.

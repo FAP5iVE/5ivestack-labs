@@ -1,4 +1,5 @@
 import { consultEnabled } from "@/lib/consult-config";
+import type { ConsultKind } from "@/lib/consult";
 import { ConsultForm } from "./ConsultForm";
 
 /*
@@ -6,7 +7,8 @@ import { ConsultForm } from "./ConsultForm";
   is true; until then visitors see plain contact options, so nothing half-finished is
   ever shown. The page is built statically: redeploy after changing environment variables.
 */
-export function ConsultSection() {
+export function ConsultSection({ kind = "general" }: { kind?: ConsultKind }) {
+  const erp = kind === "school-erp";
   const enabled = consultEnabled();
   return (
     <section
@@ -17,15 +19,17 @@ export function ConsultSection() {
       <div className="grid-page gap-y-8">
         <div className="col-span-full lg:col-span-4">
           <h2 id="consult-title" className="font-display text-headline font-semibold">
-            Start a consultation
+            Start a consultation{erp ? " about the School ERP" : ""}
           </h2>
           <p className="mt-4 max-w-[var(--measure)] text-body text-ink-muted">
-            Tell us who you are, how to reach you and what you need. We reply by email or phone.
+            {erp
+              ? "Tell us about your school and how to reach you. We reply by email or phone, and we show you the system."
+              : "Tell us who you are, how to reach you and what you need. We reply by email or phone."}
           </p>
         </div>
         <div className="relative col-span-full lg:col-span-8">
           {enabled ? (
-            <ConsultForm />
+            <ConsultForm kind={kind} />
           ) : (
             <div className="border-t border-rule pt-8">
               <p className="max-w-[var(--measure)] text-body">

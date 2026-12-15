@@ -79,16 +79,22 @@ export async function POST(request: Request) {
   const to = env("CONSULT_TO") || site.email;
   const from = env("CONSULT_FROM") || "5iveStack Labs <onboarding@resend.dev>";
 
+  const erp = v.kind === "school-erp";
   const text = [
-    "New consultation request from the website.",
+    erp
+      ? "New School ERP consultation request from the website."
+      : "New consultation request from the website.",
     v.email ? "Reply to this email to answer them." : "No email given: reply by phone or WhatsApp.",
     "",
     `Name: ${v.name}`,
+    ...(erp
+      ? [`School: ${v.school}`, `Pupils: ${v.pupils || "not given"}`]
+      : []),
     `Email: ${v.email || "not given"}`,
     `Phone (call or WhatsApp): ${v.phone || "not given"}`,
     "",
-    "What they need:",
-    v.message,
+    erp ? "What they want fixed first:" : "What they need:",
+    v.message || "(nothing written)",
     "",
     `Consent: the visitor ticked the Privacy Notice checkbox on ${new Date().toISOString()}.`,
     `Privacy notice last updated: ${privacy.lastUpdated ?? "not recorded"}.`,
@@ -102,7 +108,9 @@ export async function POST(request: Request) {
     body: JSON.stringify({
       from,
       to: [to],
-      subject: `Consultation request from ${v.name}`,
+      subject: erp
+        ? `School ERP request from ${v.name}, ${v.school}`
+        : `Consultation request from ${v.name}`,
       // When the visitor gave an email, Reply works. The address passed validation (no spaces,
       // commas, angle brackets or quotes), so it cannot add recipients or headers.
       ...(v.email ? { reply_to: [v.email] } : {}),
