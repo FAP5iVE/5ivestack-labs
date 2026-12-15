@@ -22,6 +22,10 @@ export const site = {
     line: "There's a business running in here.",
   },
 
+  // How long a visitor is told to wait for a reply to a consultation request. The thank-you message and
+  // the line under the form button both use it, so change the promise here and nowhere else (D-83).
+  consultReply: "one working day",
+
   phoneDisplay: "+265 991 974 388",
   phoneHref: "tel:+265991974388",
   whatsappHref: "https://wa.me/265991974388",

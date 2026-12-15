@@ -20,7 +20,7 @@ export function ConsultSection() {
             Start a consultation
           </h2>
           <p className="mt-4 max-w-[var(--measure)] text-body text-ink-muted">
-            Tell us your name, your number and what you need. We will call or message you on WhatsApp.
+            Tell us who you are, how to reach you and what you need. We reply by email or phone.
           </p>
         </div>
         <div className="relative col-span-full lg:col-span-8">

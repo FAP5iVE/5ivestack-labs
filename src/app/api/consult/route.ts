@@ -81,9 +81,11 @@ export async function POST(request: Request) {
 
   const text = [
     "New consultation request from the website.",
+    v.email ? "Reply to this email to answer them." : "No email given: reply by phone or WhatsApp.",
     "",
     `Name: ${v.name}`,
-    `Phone (call or WhatsApp): ${v.phone}`,
+    `Email: ${v.email || "not given"}`,
+    `Phone (call or WhatsApp): ${v.phone || "not given"}`,
     "",
     "What they need:",
     v.message,
@@ -101,6 +103,9 @@ export async function POST(request: Request) {
       from,
       to: [to],
       subject: `Consultation request from ${v.name}`,
+      // When the visitor gave an email, Reply works. The address passed validation (no spaces,
+      // commas, angle brackets or quotes), so it cannot add recipients or headers.
+      ...(v.email ? { reply_to: [v.email] } : {}),
       text,
     }),
   });

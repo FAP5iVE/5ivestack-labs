@@ -81,7 +81,7 @@ We process personal data in line with the Data Protection Act, 2024 of Malawi (A
 
 | What | Why | Lawful basis |
 |---|---|---|
-| **Enquiry details** you give us through our contact form or consultation form: your name, your phone number and what you tell us you need | To reply to you, understand what you need, and prepare a consultation or quotation | Steps taken at your request before entering a contract, and your consent (Act, section 8(2)(b)(i) and 8(2)(a); GDPR Article 6(1)(b) and 6(1)(a)) |
+| **Enquiry details** you give us through our contact form or consultation form: your name, your email address or phone number (whichever you give) and what you tell us you need | To reply to you, understand what you need, and prepare a consultation or quotation | Steps taken at your request before entering a contract, and your consent (Act, section 8(2)(b)(i) and 8(2)(a); GDPR Article 6(1)(b) and 6(1)(a)) |
 | **Messages you send us** by email, phone or WhatsApp: your contact details and what you tell us | To reply to you and keep a record of our conversation | The same as above |
 | **Technical data** when you visit the site: IP address, browser and device type, pages requested, date and time | To keep the site secure and working, and to find and fix faults | Our legitimate interests in running a secure website (Act, section 8(2)(b)(vii); GDPR Article 6(1)(f)) |
 | **Form-abuse checks**: a hidden field and the time taken to complete the form | To block automated spam | Our legitimate interests, as above |
